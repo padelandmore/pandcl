@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#1e3a5
 </style></head><body>
 <div class='hdr'><div class='hdr-left'>
 <img src='logo_club.png' class='logo' onerror="this.style.display='none'">
-<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 16/12 16:59</small></div>
+<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 16/12 17:11</small></div>
 <div class='box' id='lBox'><h3 style='margin-top:0;'>Accesso Personale Giocatore</h3>
 <label>Email o Numero di Cellulare registrato</label><input id='uId' autocomplete='username' placeholder='es. mario@email.it oppure 3331234567'>
 <label>PIN Personale (6 cifre)</label><input id='uPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='6' placeholder='••••••'>
@@ -59,13 +59,13 @@ const GIFT=[{"cod":"GC-001/2026","dt":"########","acq":"CRISTINA MAURO","ben":"C
 const WA='https://wa.me/393715843856';
 let ME=null;let FLT_TOR='ALL';
 const FASCE=['09:00 - 10:30','10:30 - 12:00','12:00 - 13:30','15:00 - 16:30','15:30 - 17:00','16:30 - 18:00','18:00 - 19:30','19:30 - 21:00','21:00 - 22:30'];
-function rangeMin(s){const a=String(s||'').match(/(\d{1,2}[:.]\d{2})/g);if(!a||!a.length)return[-1,-1];
-const p1=a[0].split(/[:.]/);const i=parseInt(p1[0],10)60+parseInt(p1[1],10);let f=i+90;
-if(a.length>1){const p2=a[1].split(/[:.]/);f=parseInt(p2[0],10)60+parseInt(p2[1],10);}return[i,f];}
+function rangeMin(s){const a=String(s||'').match(/(\d{1,2}[:.]\d{2})/g);if(!a||!a.length)return{i:-1,f:-1};
+const p1=a.shift().split(/[:.]/);const i=parseInt(p1.shift(),10)*60+parseInt(p1.shift(),10);let f=i+90;
+if(a.length){const p2=a.shift().split(/[:.]/);f=parseInt(p2.shift(),10)*60+parseInt(p2.shift(),10);}return{i:i,f:f};}
 function matchPersona(breve,completo){const b=String(breve||'').trim();if(!b)return false;
 if(b===completo||completo.includes(b)||b.includes(completo))return true;
 const wb=b.split(/\s+/).filter(function(x){return x.length>=2;});return wb.length>=2&&wb.every(function(w){return completo.includes(w);});}
-function estraiCod(list,fallback){for(var i=0;i<list.length;i++){var x=list[i].det.match(/(?:TP|TS|GC|N°|#)\s[-:]?\s[A-Z0-9/-]+/i);if(x)return x[0].replace(/\s+/g,'').toUpperCase();}return fallback;}
+function estraiCod(list,fallback){let res=fallback;list.forEach(function(m){const x=m.det.match(/(?:TP|TS|GC|N°|#)\s*[-:]?\s*[A-Z0-9\/-]+/i);if(x&&res===fallback)res=x.shift().replace(/\s+/g,'').toUpperCase();});return res;}
 function drawCardPAnd(qual,cod,nome,tot,usate,lblSlot,extraTxt){let bar='',grid='',warn='';
 if(tot>0){const res=Math.max(0,tot-usate);bar='<div class="vip-bar">SCHEDA '+qual+' • ACQUISTATE: '+tot+' • USATE: '+usate+' • RESIDUI: '+res+'</div>';
 let b='';for(let i=1;i<=tot;i++){if(i<=usate){b+='<div class="st used">? USATA ('+i+')</div>';}else{b+='<div class="st free">'+lblSlot+' #'+i+'</div>';}}
@@ -114,8 +114,8 @@ function esci(){try{localStorage.removeItem('pand_id');localStorage.removeItem('
 function setFltTor(f,btn){FLT_TOR=f;document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('act');});if(btn)btn.classList.add('act');renderTornei();}
 function renderCampi(){const d=document.getElementById('fData').value;const c=document.getElementById('fCampo').value.replace(/\s+/g,' ');let out='';
 const occList=MOV.filter(function(m){return m.d===d&&(m.a+' '+m.det).toUpperCase().replace(/\s+/g,' ').includes(c);});
-FASCE.forEach(function(f){const rf=rangeMin(f);const fi=rf[0],ff=rf[1];
-const occ=occList.some(function(m){const rm=rangeMin(m.o+' '+m.det);return rm[0]>=0&&rm[0]<ff&&rm[1]>fi;});
+FASCE.forEach(function(f){const rf=rangeMin(f);const fi=rf.i,ff=rf.f;
+const occ=occList.some(function(m){const rm=rangeMin(m.o+' '+m.det);return rm.i>=0&&rm.i<ff&&rm.f>fi;});
 if(occ){out+='<div class="slot"><span><b>'+f+'</b></span><span class="occ">OCCUPATO</span></div>';}
 else{const txt=encodeURIComponent('Ciao P.AND Club, vorrei impegnare '+c+' il giorno '+d+' fascia '+f+' — '+ME.n);
 out+='<div class="slot"><span><b>'+f+'</b></span><a href="'+WA+'?text='+txt+'" target="_blank"><button style="padding:6px 10px;font-size:12px;">LIBERO • Impegna su WhatsApp</button></a></div>';}});
