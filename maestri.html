@@ -27,11 +27,7 @@ label{font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;disp
 </style></head><body>
 <div id='pinBox'><h2 style='margin:0 0 6px;'>P.AND COACH APP</h2><p style='color:#93c5fd;margin:0 0 18px;font-size:13px;'>Area Riservata Staff Tecnico</p><input type='password' id='pinInp' inputmode='numeric' maxlength='8' placeholder='Inserisci PIN' style='max-width:220px;text-align:center;font-size:20px;letter-spacing:4px;'><button onclick='verificaPin()' style='margin-top:14px;width:220px;padding:13px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;'>SBLOCCA APP</button><p id='pinErr' style='color:#fca5a5;margin-top:12px;font-size:13px;font-weight:600;'></p></div>
 <div class='hdr'><div><h1>P.AND COACH APP</h1><p>Ciclo 1 (Set-Dic) - Auto-Salvataggio</p></div><button class='btn-rst' onclick='azzeraMemoria()'>AZZERA</button></div>
-<div class='tabs'>
-<div class='tab act' onclick='setTab(0)'>PRESENZE</div>
-<div class='tab' onclick='setTab(1)'>P.AND (70%)</div>
-<div class='tab' onclick='setTab(2)'>CHALLENGE</div>
-<div class='tab' onclick='setTab(3)'>MATCH</div></div>
+<div class='tabs'><div class='tab act' onclick='setTab(0)'>PRESENZE</div><div class='tab' onclick='setTab(1)'>P.AND (70%)</div><div class='tab' onclick='setTab(2)'>CHALLENGE</div><div class='tab' onclick='setTab(3)'>MATCH</div></div>
 <div class='box' id='app'>Caricamento...</div>
 <div class='footer'><button class='btn-wa' onclick='inviaWhatsApp()'>INVIA SU WHATSAPP (<span id='cnt'>0</span>)</button><button class='btn-dl' onclick='scaricaCSV()'>FILE CSV</button></div>
 <script>
@@ -53,7 +49,7 @@ AREE["Team Spirit"]=["Collaborazione","Comunicazione","Rispetto dei compagni","S
 var CW_DAYS=["Day 1 - Technical","Day 2 - Tactical","Day 3 - Match Day","Day 4 - Pressure","Day 5 - Team Day","Disciplina"];
 var tab=0, pres={"2_1":1,"2_2":1,"2_3":1,"2_5":1,"2_8":1,"2_9":1,"3_0":1,"3_1":1,"3_2":1,"3_6":1,"3_7":1,"3_9":1,"3_10":1,"4_2":1,"4_5":1,"4_8":1,"5_0":1,"5_1":1,"5_2":1,"5_3":1,"5_4":1,"5_5":1,"5_6":1,"5_8":1,"5_9":1,"5_10":1,"6_0":1,"6_3":1,"6_4":1,"6_6":1,"6_7":1,"6_8":1,"7_0":1,"7_1":1,"7_2":1,"7_3":1,"7_4":1,"7_5":1,"7_7":1,"7_8":1,"7_9":1,"8_1":1,"8_2":1,"8_5":1,"9_1":1,"9_2":1,"9_6":1,"9_9":1,"10_1":1,"10_2":1,"10_3":1,"10_5":1,"10_8":1,"10_9":1,"10_10":1,"11_0":1,"11_1":1,"11_2":1,"11_4":1,"11_6":1,"11_9":1,"12_6":1,"12_9":1,"12_10":1,"13_0":1,"13_1":1,"13_2":1,"13_3":1,"13_4":1,"13_6":1,"13_7":1,"13_8":1,"13_9":1,"13_10":1,"14_9":1,"14_10":1,"15_9":1,"15_10":1,"16_9":1}, voti={}, cw={}, matchData={};
 var modPres={}, modVoti={}, modCW={}, modMatch={};
-var selDataIdx=0, selArea='Tecnica', selInd='Dritto', selCW='Day 1 - Technical', selWk='w1';
+var selDataIdx=0, selArea='Tecnica', selInd='Dritto', selCW='Day 1 - Technical', selWk='w1', soloDaVot=false;
 for(var i=0;i<ATLETI.length;i++){var a=ATLETI[i];matchData[a.id]={d:a.disp,v:a.vinti,n:a.note||''};}
 try{var salvato=localStorage.getItem(KEY_SAVE);if(salvato){var obj=JSON.parse(salvato);
 if(obj.modPres){modPres=obj.modPres;for(var k in modPres){pres[k]=modPres[k];}}
@@ -65,6 +61,7 @@ function azzeraMemoria(){if(confirm('Vuoi azzerare i dati salvati sul telefono?'
 function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!==undefined)d.innerHTML=html;return d;}
 function setTab(t){tab=t;var els=document.querySelectorAll('.tab');for(var i=0;i<els.length;i++){els[i].className=(i===t?'tab act':'tab');}render();}
 function updCnt(){document.getElementById('cnt').innerText=Object.keys(modPres).length+Object.keys(modVoti).length+Object.keys(modCW).length+Object.keys(modMatch).length;salvaLocale();}
+function barraStatoVoti(mappa,chiaveFn){var tot=ATLETI.length,fat=0;for(var i=0;i<tot;i++){if((mappa[chiaveFn(ATLETI[i])]||0)>0)fat++;}var b=el('div','card');b.style.background='#f0f9ff';b.style.border='1px solid #bae6fd';b.style.display='flex';b.style.justifyContent='space-between';b.style.alignItems='center';b.appendChild(el('span','','Votati: '+fat+'/'+tot+' <small style="color:#475569;">(Mancano '+(tot-fat)+')'));var btnF=el('button','chk-btn'+(soloDaVot?' on':''),soloDaVot?'SOLO DA VOTARE: ON':'SOLO DA VOTARE');btnF.style.padding='5px 10px';btnF.style.fontSize='11px';btnF.onclick=function(){soloDaVot=!soloDaVot;render();};b.appendChild(btnF);return b;}
 function render(){var app=document.getElementById('app');app.innerHTML='';
 if(tab===0){
   var c1=el('div','card');c1.appendChild(el('label','','Data Sabato'));
@@ -82,22 +79,31 @@ if(tab===0){
   c1.appendChild(el('label','','Indicatore'));
   var si=el('select');var inds=AREE[selArea];for(var i=0;i<inds.length;i++){var o=el('option','',inds[i]);o.value=inds[i];if(inds[i]===selInd)o.selected=true;si.appendChild(o);}
   si.onchange=function(){selInd=this.value;render();};c1.appendChild(si);app.appendChild(c1);
+  app.appendChild(barraStatoVoti(voti,function(a){return a.id+'|'+selArea+'|'+selInd;}));
+  var vis=ATLETI.filter(function(a){return !soloDaVot||!(voti[a.id+'|'+selArea+'|'+selInd]>0);});
   var vals=[1,1.5,2,2.5,3,3.5,4,4.5,5];
-  for(var i=0;i<ATLETI.length;i++){(function(a){var cd=el('div','card');cd.appendChild(el('div','atl-name',a.nome));
+  for(var i=0;i<vis.length;i++){(function(a,idx){var cd=el('div','card');cd.id='atl_'+idx;
+    var hd=el('div');hd.style.display='flex';hd.style.justifyContent='space-between';hd.style.alignItems='center';
+    hd.appendChild(el('div','atl-name',a.nome));
+    var bAll=el('button','v-btn','Intera Area');bAll.style.padding='4px 8px';bAll.style.fontSize='11px';bAll.style.background='#e0f2fe';
+    bAll.onclick=function(){var v=parseFloat(prompt('Voto (1-5) per TUTTA l area '+selArea+' a '+a.nome+':','3.5'));if(v>=1&&v<=5){AREE[selArea].forEach(function(ix){var kk=a.id+'|'+selArea+'|'+ix;voti[kk]=v;modVoti[kk]=v;});render();}};
+    hd.appendChild(bAll);cd.appendChild(hd);
     var gr=el('div','voti-grid');var k=a.id+'|'+selArea+'|'+selInd;var cur=voti[k]||0;
-    for(var j=0;j<vals.length;j++){(function(v){var b=el('button','v-btn'+(cur==v?' sel':''),v);b.onclick=function(){voti[k]=v;modVoti[k]=v;render();};gr.appendChild(b);})(vals[j]);}
-    var bx=el('button','v-btn','X');bx.onclick=function(){delete voti[k];modVoti[k]=0;render();};gr.appendChild(bx);cd.appendChild(gr);app.appendChild(cd);})(ATLETI[i]);}
+    for(var j=0;j<vals.length;j++){(function(v){var b=el('button','v-btn'+(cur==v?' sel':''),v);b.onclick=function(){voti[k]=v;modVoti[k]=v;render();var nx=document.getElementById('atl_'+(idx+1));if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'});};gr.appendChild(b);})(vals[j]);}
+    var bx=el('button','v-btn','X');bx.onclick=function(){delete voti[k];modVoti[k]=0;render();};gr.appendChild(bx);cd.appendChild(gr);app.appendChild(cd);})(vis[i],i);}
 }else if(tab===2){
   var c1=el('div','card');c1.appendChild(el('label','','Giornata Challenge Week'));
   var sc=el('select');for(var i=0;i<CW_DAYS.length;i++){var o=el('option','',CW_DAYS[i]);o.value=CW_DAYS[i];if(CW_DAYS[i]===selCW)o.selected=true;sc.appendChild(o);}
   sc.onchange=function(){selCW=this.value;render();};c1.appendChild(sc);c1.appendChild(el('label','','Week'));
   var sw=el('select');var wks=['w1','w2','w3'];for(var i=0;i<wks.length;i++){var o=el('option','','Week '+(i+1));o.value=wks[i];if(wks[i]===selWk)o.selected=true;sw.appendChild(o);}
   sw.onchange=function(){selWk=this.value;render();};c1.appendChild(sw);app.appendChild(c1);
+  app.appendChild(barraStatoVoti(cw,function(a){return a.id+'|'+selWk+'|'+selCW;}));
+  var vis=ATLETI.filter(function(a){return !soloDaVot||!(cw[a.id+'|'+selWk+'|'+selCW]>0);});
   var vals=[1,1.5,2,2.5,3,3.5,4,4.5,5];
-  for(var i=0;i<ATLETI.length;i++){(function(a){var cd=el('div','card');cd.appendChild(el('div','atl-name',a.nome));
+  for(var i=0;i<vis.length;i++){(function(a,idx){var cd=el('div','card');cd.id='cw_'+idx;cd.appendChild(el('div','atl-name',a.nome));
     var gr=el('div','voti-grid');var k=a.id+'|'+selWk+'|'+selCW;var cur=cw[k]||0;
-    for(var j=0;j<vals.length;j++){(function(v){var b=el('button','v-btn'+(cur==v?' sel':''),v);b.onclick=function(){cw[k]=v;modCW[k]=v;render();};gr.appendChild(b);})(vals[j]);}
-    var bx=el('button','v-btn','X');bx.onclick=function(){delete cw[k];modCW[k]=0;render();};gr.appendChild(bx);cd.appendChild(gr);app.appendChild(cd);})(ATLETI[i]);}
+    for(var j=0;j<vals.length;j++){(function(v){var b=el('button','v-btn'+(cur==v?' sel':''),v);b.onclick=function(){cw[k]=v;modCW[k]=v;render();var nx=document.getElementById('cw_'+(idx+1));if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'});};gr.appendChild(b);})(vals[j]);}
+    var bx=el('button','v-btn','X');bx.onclick=function(){delete cw[k];modCW[k]=0;render();};gr.appendChild(bx);cd.appendChild(gr);app.appendChild(cd);})(vis[i],i);}
 }else{
   for(var i=0;i<ATLETI.length;i++){(function(a){var m=matchData[a.id];var cd=el('div','card');cd.appendChild(el('div','atl-name',a.nome));
     var row=el('div');row.style.display='flex';row.style.gap='8px';row.style.marginTop='6px';
@@ -106,18 +112,8 @@ if(tab===0){
     row.appendChild(d1);row.appendChild(d2);cd.appendChild(row);
     var d3=el('div');d3.style.marginTop='6px';d3.appendChild(el('label','','Note'));var i3=el('input');i3.type='text';i3.value=m.n;i3.onchange=function(){m.n=this.value;modMatch[a.id]=m;updCnt();};d3.appendChild(i3);
     cd.appendChild(d3);app.appendChild(cd);})(ATLETI[i]);}}updCnt();}
-function generaTestoDati(){var righe=['TIPO;ID;CAMPO1;CAMPO2;VALORE;NOTE'];
-var kp=Object.keys(modPres);for(var i=0;i<kp.length;i++){var p=kp[i].split('_');righe.push('PRES;'+p[0]+';'+p[1]+';;'+modPres[kp[i]]+';');}
-var kv=Object.keys(modVoti);for(var i=0;i<kv.length;i++){var p=kv[i].split('|');righe.push('VOTO;'+p[0]+';'+p[1]+';'+p[2]+';'+modVoti[kv[i]]+';');}
-var kc=Object.keys(modCW);for(var i=0;i<kc.length;i++){var p=kc[i].split('|');righe.push('CW;'+p[0]+';'+p[1]+';'+p[2]+';'+modCW[kc[i]]+';');}
-var km=Object.keys(modMatch);for(var i=0;i<km.length;i++){var id=km[i];var m=matchData[id];righe.push('MATCH;'+id+';'+m.d+';'+m.v+';;'+String(m.n).replace(/;/g,','));}
-return righe.join(String.fromCharCode(10));}
-async function inviaWhatsApp(){var txt=generaTestoDati();
-if(txt.split(String.fromCharCode(10)).length<=1){alert('Nessuna modifica da inviare!');return;}
-var f=new File([txt],'Dati_Maestri_PAND.csv',{type:'text/csv'});
-if(navigator.canShare && navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Dati Maestri P.AND'});return;}catch(e){}}
-scaricaCSV();alert('File Dati_Maestri_PAND.csv scaricato! Allegalo su WhatsApp.');}
-function scaricaCSV(){var contenuto=generaTestoDati();
-var blob=new Blob([contenuto],{type:'text/csv;charset=utf-8;'});
-var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Dati_Maestri_PAND.csv';a.click();}
+}else{for(var i=0;i<ATLETI.length;i++){(function(a){var m=matchData[a.id];var cd=el('div','card');cd.appendChild(el('div','atl-name',a.nome));var row=el('div');row.style.display='flex';row.style.gap='8px';row.style.marginTop='6px';var d1=el('div');d1.style.flex='1';d1.appendChild(el('label','','Disputati'));var i1=el('input');i1.type='number';i1.value=m.d;i1.onchange=function(){m.d=this.value;modMatch[a.id]=m;updCnt();};d1.appendChild(i1);var d2=el('div');d2.style.flex='1';d2.appendChild(el('label','','Vinti'));var i2=el('input');i2.type='number';i2.value=m.v;i2.onchange=function(){m.v=this.value;modMatch[a.id]=m;updCnt();};d2.appendChild(i2);row.appendChild(d1);row.appendChild(d2);cd.appendChild(row);var d3=el('div');d3.style.marginTop='6px';d3.appendChild(el('label','','Note'));var i3=el('input');i3.type='text';i3.value=m.n;i3.onchange=function(){m.n=this.value;modMatch[a.id]=m;updCnt();};d3.appendChild(i3);cd.appendChild(d3);app.appendChild(cd);})(ATLETI[i]);}}updCnt();}
+function generaTestoDati(){var righe=['TIPO;ID;CAMPO1;CAMPO2;VALORE;NOTE'];var kp=Object.keys(modPres);for(var i=0;i<kp.length;i++){var p=kp[i].split('_');righe.push('PRES;'+p[0]+';'+p[1]+';;'+modPres[kp[i]]+';');}var kv=Object.keys(modVoti);for(var i=0;i<kv.length;i++){var p=kv[i].split('|');righe.push('VOTO;'+p[0]+';'+p[1]+';'+p[2]+';'+modVoti[kv[i]]+';');}var kc=Object.keys(modCW);for(var i=0;i<kc.length;i++){var p=kc[i].split('|');righe.push('CW;'+p[0]+';'+p[1]+';'+p[2]+';'+modCW[kc[i]]+';');}var km=Object.keys(modMatch);for(var i=0;i<km.length;i++){var id=km[i];var m=matchData[id];righe.push('MATCH;'+id+';'+m.d+';'+m.v+';;'+String(m.n).replace(/;/g,','));}return righe.join(String.fromCharCode(10));}
+async function inviaWhatsApp(){var txt=generaTestoDati();if(txt.split(String.fromCharCode(10)).length<=1){alert('Nessuna modifica da inviare!');return;}var f=new File([txt],'Dati_Maestri_PAND.csv',{type:'text/csv'});if(navigator.canShare && navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Dati Maestri P.AND'});return;}catch(e){}}scaricaCSV();alert('File Dati_Maestri_PAND.csv scaricato! Allegalo su WhatsApp.');}
+function scaricaCSV(){var contenuto=generaTestoDati();var blob=new Blob([contenuto],{type:'text/csv;charset=utf-8;'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Dati_Maestri_PAND.csv';a.click();}
 render();</script></body></html>
