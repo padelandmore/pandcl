@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#1e3a5
 </style></head><body>
 <div class='hdr'><div class='hdr-left'>
 <img src='logo_club.png' class='logo' onerror="this.style.display='none'">
-<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 17/12 09:28</small></div>
+<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 17/12 09:33</small></div>
 <div class='box' id='lBox'><h3 style='margin-top:0;'>Accesso Personale Giocatore</h3>
 <label>Email o Numero di Cellulare registrato</label><input id='uId' autocomplete='username' placeholder='es. mario@email.it oppure 3331234567'>
 <label>PIN Personale (6 cifre)</label><input id='uPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='6' placeholder='••••••'>
@@ -77,11 +77,11 @@ let ME=null;let FLT_TOR='ALL';
 const FASCE=['09:00 - 10:30','10:30 - 12:00','12:00 - 13:30','15:00 - 16:30','15:30 - 17:00','16:30 - 18:00','18:00 - 19:30','19:30 - 21:00','21:00 - 22:30'];
 function rangeMin(s){const a=String(s||'').match(/(\d{1,2}[:.]\d{2})/g);if(!a||!a.length)return{i:-1,f:-1};
 const p1=a.shift().split(/[:.]/);const i=parseInt(p1.shift(),10)*60+parseInt(p1.shift(),10);let f=i+90;
-if(a.length){const p2=a.shift().split(/[:.]/);f=parseInt(p2.shift(),10)60+parseInt(p2.shift(),10);}return{i:i,f:f};}
+if(a.length){const p2=a.shift().split(/[:.]/);f=parseInt(p2.shift(),10)*60+parseInt(p2.shift(),10);}return{i:i,f:f};}
 function matchPersona(breve,completo){const b=String(breve||'').trim();if(!b)return false;
 if(b===completo||completo.includes(b)||b.includes(completo))return true;
 const wb=b.split(/\s+/).filter(function(x){return x.length>=2;});return wb.length>=2&&wb.every(function(w){return completo.includes(w);});}
-function estraiCod(list,fallback){let res=fallback;list.forEach(function(m){const x=m.det.match(/(?:TP|TS|GC|N°|#)\s[-:]?\s*[A-Z0-9/-]+/i);if(x&&res===fallback)res=x.shift().replace(/\s+/g,'').toUpperCase();});return res;}
+function estraiCod(list,fallback){let res=fallback;list.forEach(function(m){const x=m.det.match(/(?:TP|TS|GC|N°|#)\s*[-:]?\s*[A-Z0-9\/-]+/i);if(x&&res===fallback)res=x.shift().replace(/\s+/g,'').toUpperCase();});return res;}
 function renderCert(u){const el=document.getElementById('boxCert');if(!u.ci){
 if(u.cf)el.innerHTML='<div class="cert ok">?? Certificato Medico / Note: '+u.cf+'</div>';
 else el.innerHTML='<div class="cert no">? Certificato Medico: Non ancora registrato in segreteria</div>';return;}
