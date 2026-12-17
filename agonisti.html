@@ -1,74 +1,99 @@
 <!DOCTYPE html><html lang='it'><head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'><title>P.AND Gruppo Agonisti</title><style>
-body{font-family:system-ui,Arial,sans-serif;background:#0b1120;color:#f8fafc;margin:0;padding-bottom:34px;}
-#lockAg{position:fixed;inset:0;background:linear-gradient(160deg,#0b1120,#183a5f);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;}
-.hdr{background:#183a5f;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #a8d11e;}
-.box{max-width:840px;margin:14px auto;background:#1e293b;border-radius:14px;padding:16px;border:1px solid #334155;}
-select,input{width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:15px;font-weight:700;margin-top:6px;}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0;}
-.card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;text-align:center;}
-.lbl{font-size:10.5px;color:#94a3b8;text-transform:uppercase;font-weight:700;}.val{font-size:18px;font-weight:900;color:#a8d11e;margin-top:4px;}
+<meta name='viewport' content='width=device-width,initial-scale=1'><title>P.AND Pro Player Card</title><style>
+body{font-family:system-ui,Arial,sans-serif;background:#070d19;color:#f8fafc;margin:0;padding-bottom:36px;}
+#lockAg{position:fixed;inset:0;background:radial-gradient(circle at top,#1e3a8a,#070d19 72%);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;}
+.hdr{background:linear-gradient(90deg,#0f172a,#1e3a8a);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #a8d11e;}
+.box{max-width:840px;margin:14px auto;background:#111c33;border-radius:16px;padding:16px;border:1px solid #263656;box-shadow:0 10px 25px rgba(0,0,0,.35);}
+select,input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #3b527e;background:#091122;color:#fff;font-size:15px;font-weight:700;margin-top:6px;}
+.fut{border-radius:18px;padding:16px;margin:12px 0;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.5);}
+.fut.gold{background:linear-gradient(135deg,#78350f,#facc15 48%,#b45309);color:#0f172a;border:2px solid #fef08a;}
+.fut.lime{background:linear-gradient(135deg,#1a2e05,#a8d11e 50%,#3f6212);color:#0f172a;border:2px solid #d9f99d;}
+.fut.blue{background:linear-gradient(135deg,#0f172a,#0284c7 55%,#1e3a8a);color:#fff;border:2px solid #38bdf8;}
+.fut-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.ovr{font-size:38px;font-weight:950;line-height:1;}.ovr-lbl{font-size:10px;font-weight:900;letter-spacing:1px;opacity:.85;}
+.fut-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,.2);font-weight:900;font-size:13px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0;}
+.card{background:#091122;border:1px solid #263656;border-radius:10px;padding:10px;text-align:center;}
+.lbl{font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:800;}.val{font-size:17px;font-weight:900;color:#a8d11e;margin-top:3px;}
+.ach-wrap{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.ach{background:#091122;border:1px solid #a8d11e;color:#e2e8f0;border-radius:99px;padding:5px 10px;font-size:11.5px;font-weight:800;}
+.ach.off{opacity:.35;border-color:#475569;}
 .podio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
-.pod{background:#0f172a;border:1px solid #475569;border-radius:10px;padding:10px 6px;text-align:center;}
-.pod.p1{border-color:#facc15;background:linear-gradient(180deg,#1e293b,#0f172a);}
+.pod{background:#091122;border:1px solid #334155;border-radius:12px;padding:10px 6px;text-align:center;}
+.pod.p1{border:2px solid #facc15;box-shadow:0 0 15px rgba(250,204,21,.22);}
 .fbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-.fbtn{background:#0f172a;color:#cbd5e1;border:1px solid #475569;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;}
+.fbtn{background:#091122;color:#cbd5e1;border:1px solid #3b527e;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;}
 .fbtn.act{background:#a8d11e;color:#0f172a;border-color:#a8d11e;}
-table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#0f172a;color:#a8d11e;padding:8px;text-align:left;}td{padding:8px;border-bottom:1px solid #334155;}
-.me{background:#1e3a8a;font-weight:800;}.bdg{background:#a8d11e;color:#0f172a;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:900;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#091122;color:#a8d11e;padding:8px;text-align:left;}td{padding:8px;border-bottom:1px solid #263656;}
+.me{background:#1d4ed8;font-weight:800;}.bdg{background:#facc15;color:#0f172a;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;}
 </style></head><body>
-<div id='lockAg'><div style='font-size:34px;margin-bottom:6px;'>??</div><h2 style='margin:0 0 6px;color:#a8d11e;'>P.AND GRUPPO AGONISTI</h2><p style='color:#cbd5e1;margin:0 0 16px;font-size:13px;'>Area Riservata Atleti • Inserisci il Codice Gruppo</p><input id='agPass' type='password' placeholder='Codice Accesso' style='max-width:240px;text-align:center;letter-spacing:2px;'><button onclick='sbloccaAg()' style='margin-top:12px;width:240px;padding:12px;border:none;border-radius:9px;background:#a8d11e;color:#0f172a;font-weight:900;font-size:14px;cursor:pointer;'>ENTRA NELLA CLASSIFICA</button><div id='agErr' style='color:#fca5a5;margin-top:10px;font-size:13px;font-weight:700;'></div></div>
-<div class='hdr'><div><b>?? P.AND GRUPPO AGONISTI</b><div style='font-size:11px;color:#cbd5e1;'>Ciclo 1 (Set-Dic)</div></div><small>Agg. 17/12 10:56</small></div>
-<div class='box'><label style='font-size:11.5px;color:#94a3b8;font-weight:700;'>SELEZIONA IL TUO PROFILO ATLETA</label><select id='selAtl' onchange='renderAg()'></select><div id='schedaMe'></div></div>
-<div class='box'><h4 style='margin-top:0;color:#a8d11e;'>?? PODIO & CLASSIFICA LIVE</h4><div id='podioBox'></div><div class='fbar'><button class='fbtn act' onclick="setFltAg('ALL',this)">TUTTI</button><button class='fbtn' onclick="setFltAg('M',this)">MASCHILE (M)</button><button class='fbtn' onclick="setFltAg('F',this)">FEMMINILE (F)</button><button class='fbtn' onclick="setFltAg('OFF',this)">OFFICIAL TEAM</button></div><div style='overflow:auto;'><table><thead><tr><th>#</th><th>Atleta</th><th>Score</th><th>P.AND</th><th>CW</th><th>Pres.</th><th>Stato</th></tr></thead><tbody id='tbRank'></tbody></table></div></div>
+<div id='lockAg'><div style='font-size:42px;margin-bottom:6px;'>&#127942;</div><h2 style='margin:0 0 6px;color:#a8d11e;letter-spacing:.5px;'>P.AND PRO ACADEMY</h2><p style='color:#cbd5e1;margin:0 0 16px;font-size:13px;'>Area Atleti Agonisti • Inserisci il Codice Squadra</p><input id='agPass' type='password' placeholder='Codice Squadra' style='max-width:250px;text-align:center;letter-spacing:1.5px;'><button onclick='sbloccaAg()' style='margin-top:12px;width:250px;padding:13px;border:none;border-radius:10px;background:#a8d11e;color:#0f172a;font-weight:900;font-size:14px;cursor:pointer;'>SBLOCCA LA MIA PRO CARD</button><div id='agErr' style='color:#fca5a5;margin-top:10px;font-size:13px;font-weight:700;'></div></div>
+<div class='hdr'><div><b>&#127942; P.AND PRO ACADEMY</b><div style='font-size:11px;color:#cbd5e1;'>Ciclo 1 (Set-Dic)</div></div><small>Agg. 17/12 11:03</small></div>
+<div class='box'><label style='font-size:11px;color:#94a3b8;font-weight:800;'>IL TUO PROFILO ATLETA</label><select id='selAtl' onchange='renderAg()'></select><div id='schedaMe'></div></div>
+<div class='box'><h4 style='margin-top:0;color:#a8d11e;'>&#9876;&#65039; SFIDA TESTA A TESTA (1 VS 1)</h4><label style='font-size:11px;color:#94a3b8;font-weight:800;'>CONFRONTA IL TUO RADAR CON UN COMPAGNO</label><select id='selRiv' onchange='renderAg()'></select><div id='boxVs'></div></div>
+<div class='box'><h4 style='margin-top:0;color:#a8d11e;'>&#129351; PODIO & CLASSIFICA LIVE</h4><div id='podioBox'></div><div class='fbar'><button class='fbtn act' onclick="setFltAg('ALL',this)">TUTTI</button><button class='fbtn' onclick="setFltAg('M',this)">MASCHILE (M)</button><button class='fbtn' onclick="setFltAg('F',this)">FEMMINILE (F)</button><button class='fbtn' onclick="setFltAg('OFF',this)">OFFICIAL TEAM</button></div><div style='overflow:auto;'><table><thead><tr><th>#</th><th>Atleta</th><th>OVR</th><th>Score</th><th>Pres.</th><th>Stato</th></tr></thead><tbody id='tbRank'></tbody></table></div></div>
 <script>
-var PASS_AG='AGONISTI2026';var FLT_AG='ALL';
+var PASS_AG='GRUPPOAGONISTI2026';var FLT_AG='ALL';
 try{if(localStorage.getItem('pand_ag_pass')===PASS_AG){document.getElementById('lockAg').style.display='none';}}catch(e){}
 function sbloccaAg(){var v=document.getElementById('agPass').value.trim().toUpperCase();
 if(v===PASS_AG){try{localStorage.setItem('pand_ag_pass',PASS_AG);}catch(e){}document.getElementById('lockAg').style.display='none';}
-else{document.getElementById('agErr').innerText='Codice non valido. Chiedilo allo staff P.AND!';}}
+else{document.getElementById('agErr').innerText='Codice errato! Richiedilo allo staff P.AND.';}}
 var RAW=[{"id":1,"nome":"BRUCCHERI CARMELO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":0,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":2,"nome":"CHIARENZA FRANCESCO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":18.8,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":3,"nome":"DI FRANCO GASPARE","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":21.9,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":4,"nome":"DISPENZA DANIELE","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":9.4,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":5,"nome":"DOLENTI ENRICO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":31.2,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":6,"nome":"GIAMBRA FABIO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":18.8,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":7,"nome":"LAMENDOLA EMANUELE","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":28.1,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":8,"nome":"LO PORTO CARLO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":9.4,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":9,"nome":"POLIZZI ALESSANDRO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":12.5,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":10,"nome":"PROVENZANO MICHELE","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":21.9,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":11,"nome":"SACCA GIOVANNI","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":18.8,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":12,"nome":"SCAVONE FRANCESCO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":9.4,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":13,"nome":"TERMINI BENEDETTO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":31.2,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":14,"nome":"MOSCA MICHELE","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":6.2,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":15,"nome":"RIZZA FRANCESCO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":6.2,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}},{"id":16,"nome":"MESSINA JACOPO","sex":"M","stato":"AGONISTI","pand":0,"cw":0,"score":0,"pres":3.1,"disp":0,"vinti":0,"note":"","aree":{"Tecnica":0,"Tattica":0,"Match Performance":0,"Pressure Management":0,"Disciplina & Continuità":0,"Team Spirit":0}}];
+RAW.forEach(function(a){var wp=a.disp>0?(a.vinti/a.disp):0;var base=Math.round(55+(a.score/5)*34+(a.pres/100)*6+wp*4);
+if(a.stato.includes('OFFICIAL'))base+=2;a.ovr=Math.min(99,Math.max(55,base));});
 var RANK=RAW.slice().sort(function(a,b){return (b.score-a.score)||(b.pres-a.pres);});
-var sel=document.getElementById('selAtl');
-RANK.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.text=(i+1)+'° — '+a.nome;sel.appendChild(o);});
-try{var saved=localStorage.getItem('pand_ag_id');if(saved){var f=RANK.findIndex(function(x){return String(x.id)===saved;});if(f>=0)sel.value=f;}}catch(e){}
+var sel=document.getElementById('selAtl');var selR=document.getElementById('selRiv');
+RANK.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.text=(i+1)+'° — '+a.nome+' (OVR '+a.ovr+')';sel.appendChild(o);
+var o2=document.createElement('option');o2.value=i;o2.text=(i+1)+'° — '+a.nome;selR.appendChild(o2);});
+if(RANK.length>1)selR.value=1;
+try{var saved=localStorage.getItem('pand_ag_id');if(saved){var f=RANK.findIndex(function(x){return String(x.id)===saved;});if(f>=0){sel.value=f;selR.value=(f===0&&RANK.length>1)?1:0;}}}catch(e){}
 function setFltAg(f,btn){FLT_AG=f;document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('act');});if(btn)btn.classList.add('act');renderAg();}
-function svgRadar(aree){var ks=Object.keys(aree||{});if(ks.length<3)return '';
-var cx=130,cy=125,R=82,pts='',lbls='',rings='';
-for(var lv=1;lv<=5;lv++){var rp='';ks.forEach(function(k,i){var ang=(Math.PI*2*i/ks.length)-Math.PI/2;var r=R*(lv/5);rp+=(cx+r*Math.cos(ang)).toFixed(1)+','+(cy+r*Math.sin(ang)).toFixed(1)+' ';});
-rings+='<polygon points="'+rp+'" fill="none" stroke="#334155" stroke-width="1"/>';}
-ks.forEach(function(k,i){var ang=(Math.PI*2*i/ks.length)-Math.PI/2;var val=Math.min(5,Math.max(0,aree[k]||0));var r=R*(val/5);
-pts+=(cx+r*Math.cos(ang)).toFixed(1)+','+(cy+r*Math.sin(ang)).toFixed(1)+' ';
-var lx=cx+(R+24)*Math.cos(ang),ly=cy+(R+16)*Math.sin(ang);
-lbls+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" fill="#cbd5e1" font-size="9.5" font-weight="700" text-anchor="middle">'+k.split(' ').shift()+'</text>';});
-return '<svg viewBox="0 0 260 250" style="width:100%;max-width:270px;display:block;margin:4px auto;">'+rings+'<polygon points="'+pts+'" fill="rgba(168,209,30,0.32)" stroke="#a8d11e" stroke-width="2.5"/>'+lbls+'</svg>';}
+function svgRadar(areeMe,areeRiv){var ks=Object.keys(areeMe||{});if(ks.length<3)return '';
+var cx=135,cy=125,R=82,pts='',ptsR='',lbls='',rings='';
+for(var lv=1;lv<=5;lv++){var rp='';ks.forEach(function(k,i){var ang=(Math.PI2i/ks.length)-Math.PI/2;var r=R*(lv/5);rp+=(cx+rMath.cos(ang)).toFixed(1)+','+(cy+rMath.sin(ang)).toFixed(1)+' ';});
+rings+='<polygon points="'+rp+'" fill="none" stroke="#263656" stroke-width="1"/>';}
+ks.forEach(function(k,i){var ang=(Math.PI2i/ks.length)-Math.PI/2;var v1=Math.min(5,Math.max(0,areeMe[k]||0));var r1=R*(v1/5);
+pts+=(cx+r1Math.cos(ang)).toFixed(1)+','+(cy+r1Math.sin(ang)).toFixed(1)+' ';
+if(areeRiv){var v2=Math.min(5,Math.max(0,areeRiv[k]||0));var r2=R*(v2/5);ptsR+=(cx+r2Math.cos(ang)).toFixed(1)+','+(cy+r2Math.sin(ang)).toFixed(1)+' ';}
+var lx=cx+(R+26)*Math.cos(ang),ly=cy+(R+16)*Math.sin(ang);
+lbls+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" fill="#cbd5e1" font-size="9.5" font-weight="800" text-anchor="middle">'+k.split(' ').shift()+'';});
+var polyR=areeRiv?'<polygon points="'+ptsR+'" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="2"/>':'';
+return '<svg viewBox="0 0 270 250" style="width:100%;max-width:285px;display:block;margin:4px auto;">'+rings+polyR+'<polygon points="'+pts+'" fill="rgba(168,209,30,0.34)" stroke="#a8d11e" stroke-width="2.5"/>'+lbls+'';}
+function shareCard(idx){var m=RANK[idx];if(!m)return;var txt=encodeURIComponent('P.AND PRO ACADEMY — '+m.nome+' | OVR '+m.ovr+' | Posizione #'+(idx+1)+' ('+m.score.toFixed(3)+' pt) | Presenze '+m.pres+'%!');window.open('wa.me);}
 function renderAg(){var idx=parseInt(sel.value,10)||0;var me=RANK[idx];if(!me)return;
+var rIdx=parseInt(selR.value,10)||0;var riv=RANK[rIdx]||me;
 try{localStorage.setItem('pand_ag_id',String(me.id));}catch(e){}
 var L='<',G='>';
 var wp=me.disp>0?Math.round((me.vinti/me.disp)*100):0;
-var offList=RANK.filter(function(x){return x.stato.includes('OFFICIAL');});
-var soglia=offList.length?offList.slice().pop().score:(RANK.length?RANK.slice(0,1).shift().score:0);
-var gap=(soglia-me.score);
 var ks=Object.keys(me.aree||{});var bestA='-',worstA='-',bestV=-1,worstV=99;
 ks.forEach(function(k){var v=me.aree[k]||0;if(v>bestV){bestV=v;bestA=k;}if(v<worstV){worstV=v;worstA=k;}});
-var h='';h+=L+'div class="grid"'+G+L+'div class="card"'+G+L+'div class="lbl"'+G+'Posizione'+L+'/div'+G+L+'div class="val"'+G+'#'+(idx+1)+'°'+L+'/div'+G+L+'/div'+G;
-h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'Cycle Score'+L+'/div'+G+L+'div class="val"'+G+me.score.toFixed(3)+L+'/div'+G+L+'/div'+G;
+var futCls=me.stato.includes('OFFICIAL')?'gold':(idx<6?'lime':'blue');
+var tierLbl=me.stato.includes('OFFICIAL')?'? OFFICIAL TEAM':(idx<6?'? PRO CONTENDER':'?? RISING TALENT');
+var aVals=ks.map(function(k){return Math.round(55+((me.aree[k]||0)/5)*40);});
+var tags=['TEC','TAT','MTC','PRS','DSC','TMS'];
+var h=L+'div class="fut '+futCls+'"'+G+L+'div class="fut-top"'+G+L+'div'+G+L+'div class="ovr"'+G+me.ovr+L+'/div'+G+L+'div class="ovr-lbl"'+G+'OVERALL'+L+'/div'+G+L+'/div'+G;
+h+=L+'div style="text-align:right;"'+G+L+'div style="font-size:17px;font-weight:950;"'+G+me.nome+L+'/div'+G+L+'div style="font-size:12px;font-weight:900;margin-top:2px;"'+G+tierLbl+' • #'+(idx+1)+'°'+L+'/div'+G+L+'/div'+G+L+'/div'+G;
+h+=L+'div class="fut-stats"'+G;tags.forEach(function(tg,ti){h+=L+'div'+G+(aVals[ti]||55)+' '+tg+L+'/div'+G;});h+=L+'/div'+G+L+'/div'+G;
+var badges=[{on:me.pres>=80,t:'?? IRON MAN'},{on:(me.aree['Tecnica']||0)>=3.8,t:'?? CECCHINO'},{on:(me.aree['Tattica']||0)>=3.8,t:'?? STRATEGA'},{on:(me.aree['Pressure Management']||0)>=3.8,t:'?? ICE IN VEINS'},{on:wp>=60&&me.disp>=2,t:'?? WINNING'},{on:me.stato.includes('OFFICIAL'),t:'? OFFICIAL'}];
+h+=L+'div class="ach-wrap"'+G;badges.forEach(function(b){h+=L+'span class="ach '+(b.on?'':'off')+'"'+G+b.t+L+'/span'+G;});h+=L+'/div'+G;
+h+=L+'div class="grid"'+G+L+'div class="card"'+G+L+'div class="lbl"'+G+'Cycle Score'+L+'/div'+G+L+'div class="val"'+G+me.score.toFixed(3)+L+'/div'+G+L+'/div'+G;
+h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'P.AND / CW'+L+'/div'+G+L+'div class="val" style="font-size:14px;"'+G+me.pand.toFixed(2)+' / '+me.cw.toFixed(2)+L+'/div'+G+L+'/div'+G;
 h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'Presenze'+L+'/div'+G+L+'div class="val"'+G+me.pres+'%'+L+'/div'+G+L+'/div'+G;
 h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'Match Vinti'+L+'/div'+G+L+'div class="val"'+G+me.vinti+'/'+me.disp+' ('+wp+'%)'+L+'/div'+G+L+'/div'+G+L+'/div'+G;
-var statoTxt=me.stato.includes('OFFICIAL')?'? Sei dentro l OFFICIAL TEAM! Continua a difendere il posto.':'?? Distacco dalla zona OFFICIAL TEAM: '+(gap>0?'-'+gap.toFixed(3)+' pt':'In linea! Spingi sulle presenze e Challenge Week!');
-h+=L+'div style="background:#0f172a;border:1px solid #a8d11e;border-radius:9px;padding:10px;font-size:12.5px;margin-bottom:10px;"'+G+L+'b style="color:#a8d11e;"'+G+statoTxt+L+'/b'+G;
-if(bestV>0)h+=L+'div style="margin-top:6px;color:#cbd5e1;"'+G+'?? Punto di forza: '+L+'b'+G+bestA+' ('+bestV.toFixed(2)+'/5)'+L+'/b'+G+' • ?? Focus allenamento: '+L+'b'+G+worstA+' ('+worstV.toFixed(2)+'/5)'+L+'/b'+G+L+'/div'+G;
-if(me.note)h+=L+'div style="margin-top:6px;color:#93c5fd;"'+G+'?? Note Staff: '+me.note+L+'/div'+G;h+=L+'/div'+G;
-h+=L+'div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;"'+G+L+'b style="font-size:13px;color:#a8d11e;"'+G+'??? Radar & Pagella Tecnica (6 Aree P.AND)'+L+'/b'+G+svgRadar(me.aree);
+if(bestV>0)h+=L+'div style="background:#091122;border:1px solid #263656;border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:10px;"'+G+'?? Top Area: '+L+'b style="color:#a8d11e;"'+G+bestA+' ('+bestV.toFixed(2)+'/5)'+L+'/b'+G+' • ?? Focus: '+L+'b style="color:#38bdf8;"'+G+worstA+' ('+worstV.toFixed(2)+'/5)'+L+'/b'+G+(me.note?L+'br'+G+'?? Staff: '+me.note:'')+L+'/div'+G;
+h+=L+'div style="background:#091122;border:1px solid #263656;border-radius:10px;padding:12px;"'+G+svgRadar(me.aree,null);
 ks.forEach(function(ar){var v=me.aree[ar]||0;var p=Math.min(100,Math.round((v/5)*100));
 h+=L+'div style="margin-top:7px;"'+G+L+'div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"'+G+L+'span'+G+ar+L+'/span'+G+L+'span'+G+v.toFixed(2)+' / 5'+L+'/span'+G+L+'/div'+G;
-h+=L+'div style="background:#334155;height:7px;border-radius:4px;overflow:hidden;margin-top:2px;"'+G+L+'div style="background:#a8d11e;height:100%;width:'+p+'%;"'+G+L+'/div'+G+L+'/div'+G+L+'/div'+G;});
-h+=L+'/div'+G;document.getElementById('schedaMe').innerHTML=h;
+h+=L+'div style="background:#1e293b;height:7px;border-radius:4px;overflow:hidden;margin-top:2px;"'+G+L+'div style="background:#a8d11e;height:100%;width:'+p+'%;"'+G+L+'/div'+G+L+'/div'+G+L+'/div'+G;});
+h+=L+'button onclick="shareCard('+idx+')" style="margin-top:12px;width:100%;padding:11px;border:none;border-radius:9px;background:#16a34a;color:#fff;font-weight:900;font-size:13px;cursor:pointer;"'+G+'?? CONDIVIDI LA MIA PRO CARD SU WHATSAPP'+L+'/button'+G+L+'/div'+G;
+document.getElementById('schedaMe').innerHTML=h;
+var vsH=L+'div style="font-size:11.5px;margin-top:8px;text-align:center;"'+G+L+'span style="color:#a8d11e;font-weight:800;"'+G+'¦ '+me.nome+' (OVR '+me.ovr+')'+L+'/span'+G+'   '+L+'span style="color:#38bdf8;font-weight:800;"'+G+'¦ '+riv.nome+' (OVR '+riv.ovr+')'+L+'/span'+G+L+'/div'+G;
+vsH+=svgRadar(me.aree,riv.aree);document.getElementById('boxVs').innerHTML=vsH;
 var podH=L+'div class="podio"'+G;var med=['?? 1°','?? 2°','?? 3°'];
-RANK.slice(0,3).forEach(function(p,pi){podH+=L+'div class="pod '+(pi===0?'p1':'')+'"'+G+L+'div style="font-size:12px;font-weight:900;color:#facc15;"'+G+med.shift()+L+'/div'+G+L+'div style="font-size:12px;font-weight:800;margin:3px 0;"'+G+p.nome.split(' ').shift()+L+'/div'+G+L+'div style="font-size:13px;font-weight:900;color:#a8d11e;"'+G+p.score.toFixed(3)+L+'/div'+G+L+'/div'+G;});
+RANK.slice(0,3).forEach(function(p,pi){podH+=L+'div class="pod '+(pi===0?'p1':'')+'"'+G+L+'div style="font-size:12px;font-weight:900;color:#facc15;"'+G+med.shift()+L+'/div'+G+L+'div style="font-size:12px;font-weight:800;margin:3px 0;"'+G+p.nome.split(' ').shift()+L+'/div'+G+L+'div style="font-size:13px;font-weight:900;color:#a8d11e;"'+G+'OVR '+p.ovr+L+'/div'+G+L+'/div'+G;});
 podH+=L+'/div'+G;document.getElementById('podioBox').innerHTML=podH;
 var visR=RANK.filter(function(x){return FLT_AG==='ALL'||(FLT_AG==='M'&&x.sex==='M')||(FLT_AG==='F'&&x.sex==='F')||(FLT_AG==='OFF'&&x.stato.includes('OFFICIAL'));});
-var tb='';visR.forEach(function(x){var realPos=RANK.indexOf(x)+1;var b=x.stato.includes('OFFICIAL')?L+'span class="bdg"'+G+'OFFICIAL TEAM'+L+'/span'+G:'AGONISTI';
-tb+=L+'tr class="'+(x.id===me.id?'me':'')+'"'+G+L+'td'+G+realPos+'°'+L+'/td'+G+L+'td'+G+x.nome+L+'/td'+G+L+'td'+G+L+'b'+G+x.score.toFixed(3)+L+'/b'+G+L+'/td'+G+L+'td'+G+x.pand.toFixed(2)+L+'/td'+G+L+'td'+G+x.cw.toFixed(2)+L+'/td'+G+L+'td'+G+x.pres+'%'+L+'/td'+G+L+'td'+G+b+L+'/td'+G+L+'/tr'+G;});
+var tb='';visR.forEach(function(x){var realPos=RANK.indexOf(x)+1;var b=x.stato.includes('OFFICIAL')?L+'span class="bdg"'+G+'OFFICIAL'+L+'/span'+G:'AGONISTI';
+tb+=L+'tr class="'+(x.id===me.id?'me':'')+'"'+G+L+'td'+G+realPos+'°'+L+'/td'+G+L+'td'+G+x.nome+L+'/td'+G+L+'td'+G+L+'b style="color:#facc15;"'+G+x.ovr+L+'/b'+G+L+'/td'+G+L+'td'+G+x.score.toFixed(3)+L+'/td'+G+L+'td'+G+x.pres+'%'+L+'/td'+G+L+'td'+G+b+L+'/td'+G+L+'/tr'+G;});
 document.getElementById('tbRank').innerHTML=tb;}renderAg();
 </script></body></html>
