@@ -28,7 +28,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#09112
 .me{background:#1d4ed8;font-weight:800;}.bdg{background:#facc15;color:#0f172a;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;}
 </style></head><body>
 <div id='lockAg'><div style='font-size:42px;margin-bottom:6px;'>&#127942;</div><h2 style='margin:0 0 6px;color:#a8d11e;letter-spacing:.5px;'>P.AND PRO ACADEMY</h2><p style='color:#cbd5e1;margin:0 0 16px;font-size:13px;'>Area Atleti Agonisti - Inserisci il Codice Squadra</p><input id='agPass' type='password' placeholder='Codice Squadra' style='max-width:250px;text-align:center;letter-spacing:1.5px;'><button onclick='sbloccaAg()' style='margin-top:12px;width:250px;padding:13px;border:none;border-radius:10px;background:#a8d11e;color:#0f172a;font-weight:900;font-size:14px;cursor:pointer;'>SBLOCCA LA MIA PRO CARD</button><div id='agErr' style='color:#fca5a5;margin-top:10px;font-size:13px;font-weight:700;'></div></div>
-<div class='hdr'><div><b>&#127942; P.AND PRO ACADEMY</b><div style='font-size:11px;color:#cbd5e1;'>Ciclo 1 (Set-Dic)</div></div><small>Agg. 17/12 11:18</small></div>
+<div class='hdr'><div><b>&#127942; P.AND PRO ACADEMY</b><div style='font-size:11px;color:#cbd5e1;'>Ciclo 1 (Set-Dic)</div></div><small>Agg. 17/12 11:27</small></div>
 <div class='box'><label style='font-size:11px;color:#94a3b8;font-weight:800;'>IL TUO PROFILO ATLETA</label><select id='selAtl' onchange='renderAg()'></select><div id='schedaMe'></div></div>
 <div class='box'><h4 style='margin-top:0;color:#a8d11e;'>&#9876; SFIDA TESTA A TESTA (1 VS 1)</h4><label style='font-size:11px;color:#94a3b8;font-weight:800;'>CONFRONTA IL TUO RADAR CON UN COMPAGNO</label><select id='selRiv' onchange='renderAg()'></select><div id='boxVs'></div></div>
 <div class='box'><h4 style='margin-top:0;color:#a8d11e;'>&#129351; PODIO & CLASSIFICA LIVE</h4><div id='podioBox'></div><div class='fbar'><button class='fbtn act' onclick="setFltAg('ALL',this)">TUTTI</button><button class='fbtn' onclick="setFltAg('M',this)">MASCHILE (M)</button><button class='fbtn' onclick="setFltAg('F',this)">FEMMINILE (F)</button><button class='fbtn' onclick="setFltAg('OFF',this)">OFFICIAL TEAM</button></div><div style='overflow:auto;'><table><thead><tr><th>#</th><th>Atleta</th><th>OVR</th><th>Score</th><th>Pres.</th><th>Stato</th></tr></thead><tbody id='tbRank'></tbody></table></div></div>
@@ -52,11 +52,11 @@ function setFltAg(f,btn){FLT_AG=f;document.querySelectorAll('.fbtn').forEach(fun
 function svgRadar(areeMe,areeRiv){var ks=Object.keys(areeMe||{});if(ks.length<3)return '';
 var L='<',G='>';
 var cx=135,cy=125,R=82,pts='',ptsR='',lbls='',rings='';
-for(var lv=1;lv<=5;lv++){var rp='';ks.forEach(function(k,i){var ang=(Math.PI2i/ks.length)-Math.PI/2;var r=R*(lv/5);rp+=(cx+rMath.cos(ang)).toFixed(1)+','+(cy+rMath.sin(ang)).toFixed(1)+' ';});
+for(var lv=1;lv<=5;lv++){var rp='';ks.forEach(function(k,i){var ang=(Math.PI*2*i/ks.length)-Math.PI/2;var r=R*(lv/5);rp+=(cx+r*Math.cos(ang)).toFixed(1)+','+(cy+r*Math.sin(ang)).toFixed(1)+' ';});
 rings+=L+'polygon points="'+rp+'" fill="none" stroke="#263656" stroke-width="1"/'+G;}
-ks.forEach(function(k,i){var ang=(Math.PI2i/ks.length)-Math.PI/2;var v1=Math.min(5,Math.max(0,areeMe[k]||0));var r1=R*(v1/5);
-pts+=(cx+r1Math.cos(ang)).toFixed(1)+','+(cy+r1Math.sin(ang)).toFixed(1)+' ';
-if(areeRiv){var v2=Math.min(5,Math.max(0,areeRiv[k]||0));var r2=R*(v2/5);ptsR+=(cx+r2Math.cos(ang)).toFixed(1)+','+(cy+r2Math.sin(ang)).toFixed(1)+' ';}
+ks.forEach(function(k,i){var ang=(Math.PI*2*i/ks.length)-Math.PI/2;var v1=Math.min(5,Math.max(0,areeMe[k]||0));var r1=R*(v1/5);
+pts+=(cx+r1*Math.cos(ang)).toFixed(1)+','+(cy+r1*Math.sin(ang)).toFixed(1)+' ';
+if(areeRiv){var v2=Math.min(5,Math.max(0,areeRiv[k]||0));var r2=R*(v2/5);ptsR+=(cx+r2*Math.cos(ang)).toFixed(1)+','+(cy+r2*Math.sin(ang)).toFixed(1)+' ';}
 var lx=cx+(R+26)*Math.cos(ang),ly=cy+(R+16)*Math.sin(ang);
 lbls+=L+'text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" fill="#cbd5e1" font-size="9.5" font-weight="800" text-anchor="middle"'+G+k.split(' ').shift()+L+'/text'+G;});
 var polyR=areeRiv?L+'polygon points="'+ptsR+'" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="2"/'+G:'';
@@ -70,28 +70,28 @@ var wp=me.disp>0?Math.round((me.vinti/me.disp)*100):0;
 var ks=Object.keys(me.aree||{});var bestA='-',worstA='-',bestV=-1,worstV=99;
 ks.forEach(function(k){var v=me.aree[k]||0;if(v>bestV){bestV=v;bestA=k;}if(v<worstV){worstV=v;worstA=k;}});
 var futCls=me.stato.includes('OFFICIAL')?'gold':(idx<6?'lime':'blue');
-var tierLbl=me.stato.includes('OFFICIAL')?'? OFFICIAL TEAM':(idx<6?'? PRO CONTENDER':'?? RISING TALENT');
+var tierLbl=me.stato.includes('OFFICIAL')?'&#11088; OFFICIAL TEAM':(idx<6?'&#9889; PRO CONTENDER':'&#127934; RISING TALENT');
 var aVals=ks.map(function(k){return Math.round(55+((me.aree[k]||0)/5)*40);});
 var tags=['TEC','TAT','MTC','PRS','DSC','TMS'];
 var h=L+'div class="fut '+futCls+'"'+G+L+'div class="fut-top"'+G+L+'div'+G+L+'div class="ovr"'+G+me.ovr+L+'/div'+G+L+'div class="ovr-lbl"'+G+'OVERALL'+L+'/div'+G+L+'/div'+G;
 h+=L+'div style="text-align:right;"'+G+L+'div style="font-size:17px;font-weight:950;"'+G+me.nome+L+'/div'+G+L+'div style="font-size:12px;font-weight:900;margin-top:2px;"'+G+tierLbl+' - #'+(idx+1)+L+'/div'+G+L+'/div'+G+L+'/div'+G;
 h+=L+'div class="fut-stats"'+G;tags.forEach(function(tg,ti){h+=L+'div'+G+(aVals[ti]||55)+' '+tg+L+'/div'+G;});h+=L+'/div'+G+L+'/div'+G;
-var badges=[{on:me.pres>=80,t:'?? IRON MAN'},{on:(me.aree['Tecnica']||0)>=3.8,t:'?? CECCHINO'},{on:(me.aree['Tattica']||0)>=3.8,t:'?? STRATEGA'},{on:(me.aree['Pressure Management']||0)>=3.8,t:'?? ICE IN VEINS'},{on:wp>=60&&me.disp>=2,t:'?? WINNING'},{on:me.stato.includes('OFFICIAL'),t:'? OFFICIAL'}];
+var badges=[{on:me.pres>=80,t:'&#128293; IRON MAN'},{on:(me.aree['Tecnica']||0)>=3.8,t:'&#127919; CECCHINO'},{on:(me.aree['Tattica']||0)>=3.8,t:'&#129504; STRATEGA'},{on:(me.aree['Pressure Management']||0)>=3.8,t:'&#129482; ICE IN VEINS'},{on:wp>=60&&me.disp>=2,t:'&#128081; WINNING'},{on:me.stato.includes('OFFICIAL'),t:'&#11088; OFFICIAL'}];
 h+=L+'div class="ach-wrap"'+G;badges.forEach(function(b){h+=L+'span class="ach '+(b.on?'':'off')+'"'+G+b.t+L+'/span'+G;});h+=L+'/div'+G;
 h+=L+'div class="grid"'+G+L+'div class="card"'+G+L+'div class="lbl"'+G+'Cycle Score'+L+'/div'+G+L+'div class="val"'+G+me.score.toFixed(3)+L+'/div'+G+L+'/div'+G;
 h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'P.AND / CW'+L+'/div'+G+L+'div class="val" style="font-size:14px;"'+G+me.pand.toFixed(2)+' / '+me.cw.toFixed(2)+L+'/div'+G+L+'/div'+G;
 h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'Presenze'+L+'/div'+G+L+'div class="val"'+G+me.pres+'%'+L+'/div'+G+L+'/div'+G;
 h+=L+'div class="card"'+G+L+'div class="lbl"'+G+'Match Vinti'+L+'/div'+G+L+'div class="val"'+G+me.vinti+'/'+me.disp+' ('+wp+'%)'+L+'/div'+G+L+'/div'+G+L+'/div'+G;
-if(bestV>0)h+=L+'div style="background:#091122;border:1px solid #263656;border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:10px;"'+G+'?? Top Area: '+L+'b style="color:#a8d11e;"'+G+bestA+' ('+bestV.toFixed(2)+'/5)'+L+'/b'+G+' - ?? Focus: '+L+'b style="color:#38bdf8;"'+G+worstA+' ('+worstV.toFixed(2)+'/5)'+L+'/b'+G+(me.note?L+'br'+G+'?? Staff: '+me.note:'')+L+'/div'+G;
+if(bestV>0)h+=L+'div style="background:#091122;border:1px solid #263656;border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:10px;"'+G+'&#128170; Top Area: '+L+'b style="color:#a8d11e;"'+G+bestA+' ('+bestV.toFixed(2)+'/5)'+L+'/b'+G+' - &#127919; Focus: '+L+'b style="color:#38bdf8;"'+G+worstA+' ('+worstV.toFixed(2)+'/5)'+L+'/b'+G+(me.note?L+'br'+G+'&#128203; Staff: '+me.note:'')+L+'/div'+G;
 h+=L+'div style="background:#091122;border:1px solid #263656;border-radius:10px;padding:12px;"'+G+svgRadar(me.aree,null);
 ks.forEach(function(ar){var v=me.aree[ar]||0;var p=Math.min(100,Math.round((v/5)*100));
 h+=L+'div style="margin-top:7px;"'+G+L+'div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"'+G+L+'span'+G+ar+L+'/span'+G+L+'span'+G+v.toFixed(2)+' / 5'+L+'/span'+G+L+'/div'+G;
 h+=L+'div style="background:#1e293b;height:7px;border-radius:4px;overflow:hidden;margin-top:2px;"'+G+L+'div style="background:#a8d11e;height:100%;width:'+p+'%;"'+G+L+'/div'+G+L+'/div'+G+L+'/div'+G;});
-h+=L+'button onclick="shareCard('+idx+')" style="margin-top:12px;width:100%;padding:11px;border:none;border-radius:9px;background:#16a34a;color:#fff;font-weight:900;font-size:13px;cursor:pointer;"'+G+'?? CONDIVIDI LA MIA PRO CARD SU WHATSAPP'+L+'/button'+G+L+'/div'+G;
+h+=L+'button onclick="shareCard('+idx+')" style="margin-top:12px;width:100%;padding:11px;border:none;border-radius:9px;background:#16a34a;color:#fff;font-weight:900;font-size:13px;cursor:pointer;"'+G+'&#128242; CONDIVIDI LA MIA PRO CARD SU WHATSAPP'+L+'/button'+G+L+'/div'+G;
 document.getElementById('schedaMe').innerHTML=h;
-var vsH=L+'div style="font-size:11.5px;margin-top:8px;text-align:center;"'+G+L+'span style="color:#a8d11e;font-weight:800;"'+G+'¦ '+me.nome+' (OVR '+me.ovr+')'+L+'/span'+G+' - '+L+'span style="color:#38bdf8;font-weight:800;"'+G+'¦ '+riv.nome+' (OVR '+riv.ovr+')'+L+'/span'+G+L+'/div'+G;
+var vsH=L+'div style="font-size:11.5px;margin-top:8px;text-align:center;"'+G+L+'span style="color:#a8d11e;font-weight:800;"'+G+'&#9632; '+me.nome+' (OVR '+me.ovr+')'+L+'/span'+G+' - '+L+'span style="color:#38bdf8;font-weight:800;"'+G+'&#9632; '+riv.nome+' (OVR '+riv.ovr+')'+L+'/span'+G+L+'/div'+G;
 vsH+=svgRadar(me.aree,riv.aree);document.getElementById('boxVs').innerHTML=vsH;
-var podH=L+'div class="podio"'+G;var med=['?? 1°','?? 2°','?? 3°'];
+var podH=L+'div class="podio"'+G;var med=['&#129351; 1°','&#129352; 2°','&#129353; 3°'];
 RANK.slice(0,3).forEach(function(p,pi){podH+=L+'div class="pod '+(pi===0?'p1':'')+'"'+G+L+'div style="font-size:12px;font-weight:900;color:#facc15;"'+G+med.shift()+L+'/div'+G+L+'div style="font-size:12px;font-weight:800;margin:3px 0;"'+G+p.nome.split(' ').shift()+L+'/div'+G+L+'div style="font-size:13px;font-weight:900;color:#a8d11e;"'+G+'OVR '+p.ovr+L+'/div'+G+L+'/div'+G;});
 podH+=L+'/div'+G;document.getElementById('podioBox').innerHTML=podH;
 var visR=RANK.filter(function(x){return FLT_AG==='ALL'||(FLT_AG==='M'&&x.sex==='M')||(FLT_AG==='F'&&x.sex==='F')||(FLT_AG==='OFF'&&x.stato.includes('OFFICIAL'));});
