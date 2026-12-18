@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#1e3a5
 </style></head><body>
 <div class='hdr'><div class='hdr-left'>
 <img src='logo_club.png' class='logo' onerror="this.style.display='none'">
-<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 18/12 10:12</small></div>
+<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 18/12 10:17</small></div>
 <div class='box' id='lBox'><h3 style='margin-top:0;'>Accesso Personale Giocatore</h3>
 <label>Email o Numero di Cellulare registrato</label><input id='uId' autocomplete='username' placeholder='es. mario@email.it oppure 3331234567'>
 <label>PIN Personale (6 cifre)</label><input id='uPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='6' placeholder='••••••'>
@@ -149,7 +149,7 @@ renderCampi();renderTornei();}
 function svgQrMini(txt){let h=0;for(let i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;let cells='';for(let r=0;r<7;r++){for(let c=0;c<7;c++){const f=(r<2&&c<2)||(r<2&&c>4)||(r>4&&c<2);const bit=f||(((h>>(r*7+c)%24)&1)===1);if(bit)cells+='<rect x="'+(c*6+2)+'" y="'+(r*6+2)+'" width="5" height="5" fill="#0f172a"/>';}}return '<svg viewBox="0 0 46 46" style="width:58px;height:58px;background:#fff;padding:3px;border-radius:6px;border:1px solid #cbd5e1;">'+cells+'</svg>';}
 function calcIniFor(u,movs){let q1=0,q2=0,wk={},mo={};const fil=movs.filter(function(m){return (!INI_CFG.da||m.d>=INI_CFG.da)&&(!INI_CFG.a||m.d<=INI_CFG.a);});
 fil.forEach(function(m){const t=(m.cat+' '+m.det+' '+m.o).toUpperCase(),wK=m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7),mK=m.d.slice(0,7);if(/PARTIT|CAMPO|TORNEO/i.test(t)){wk[wK]=(wk[wK]||0)+1;mo[mK]=(mo[mK]||0)+1;}
-INI_REG.forEach(function(r){if(r.tp==='CAUSALE'&&t.includes(r.kw)){q1+=r.q1;q2+=r.q2;}else if(r.tp==='ORARIO'&&t.includes(r.kw)){q1+=r.q1;q2+=r.q2;}else if(r.tp==='EURO'&&parseFloat(r.kw)>0){const mul=Math.floor((m.pag||0)/parseFloat(r.kw));q1+=mul*r.q1;q2+=mul*r.q2;}});});
+INI_REG.forEach(function(r){const kws=r.kw.split(/[|,]/).map(function(x){return x.trim();}).filter(Boolean);if(r.tp==='CAUSALE'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='ORARIO'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='EURO'&&parseFloat(r.kw)>0){const mul=Math.floor((m.pag||0)/parseFloat(r.kw));q1+=mul*r.q1;q2+=mul*r.q2;}});});
 INI_REG.forEach(function(r){const sg=parseInt(r.kw,10)||0;if(r.tp==='SETTIMANA'&&sg>0)Object.values(wk).forEach(function(c){if(c>=sg){q1+=r.q1;q2+=r.q2;}});if(r.tp==='MESE'&&sg>0)Object.values(mo).forEach(function(c){if(c>=sg){q1+=r.q1;q2+=r.q2;}});});INI_BON.forEach(function(b){if(matchPersona(b.n,u.n)){q1+=b.q1;q2+=b.q2;}});return{q1:Math.max(0,Math.round(q1)),q2:Math.max(0,Math.round(q2))};}
 function renderProfiloEIniziativa(u,miei,cod){const totAct=miei.length,totPart=miei.filter(function(m){return /PARTIT|CAMPO|TORNEO/i.test(m.cat+' '+m.det);}).length,totLez=miei.filter(function(m){return /LEZ/i.test(m.cat+' '+m.det);}).length;
 const lastD=miei.length?miei[0].df:'Nessuna';const wks=[...new Set(miei.map(function(m){return m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7);}))];const streak=wks.length;
