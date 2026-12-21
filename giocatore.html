@@ -18,19 +18,18 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 .hk .v{font-size:16.5px;font-weight:900;color:#a8d11e}
 .hk .l{font-size:10px;text-transform:uppercase;color:#cbd5e1;margin-top:2px;font-weight:700}
 .tier-pill{display:inline-block;background:#a8d11e;color:#09182c;font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;margin-top:3px}
-.vip-card{background:url('tessera_bg.png') top center/100% auto no-repeat,#111418;filter:brightness(1.24) contrast(1.14) saturate(1.22);color:#fff;border-radius:22px;padding:176px 15px 16px;margin-bottom:18px;box-shadow:0 18px 34px rgba(0,0,0,.48),0 5px 0 #4d7c0f,inset 0 1px 1px rgba(255,255,255,.45);border:2px solid #a8d11e}
-.vip-art{width:100%;height:150px;background:linear-gradient(135deg,#0f243e,#1e497d);background-image:url('tessera_bg.png');background-size:cover;background-position:center;border-bottom:2px solid rgba(168,209,30,.65);box-shadow:inset 0 -10px 18px rgba(8,20,38,.45)}
-.vip-head{background:linear-gradient(180deg,rgba(15,23,34,.92),rgba(8,13,20,.96));border:1.5px solid rgba(168,209,30,.6);border-radius:14px;padding:10px 14px;display:block;width:100%;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
-.vip-nome{font-size:16.5px;font-weight:900;letter-spacing:.3px}
-.vip-qual{font-size:11px;font-weight:800;color:#a8d11e;text-transform:uppercase;letter-spacing:.6px}
-.vip-cod{font-size:11.5px;color:#cbd5e1;font-family:monospace;margin-top:2px}
-.vip-bar{background:rgba(8,20,38,.86);border:1px solid rgba(168,209,30,.55);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:800;margin-top:10px;text-align:center}
+.vip-card{background:#1b1c1e;color:#fff;border-radius:20px;overflow:hidden;margin-bottom:18px;box-shadow:0 16px 32px rgba(0,0,0,.45),0 5px 0 #4d7c0f,inset 0 1px 0 rgba(255,255,255,.35);border:2px solid #a8d11e}
+.vip-face{position:relative;width:100%;aspect-ratio:1.72/1;background:url('tessera_bg.png') center/100% 100% no-repeat,#1b1c1e;filter:brightness(1.16) contrast(1.12)}
+.vip-nome{position:absolute;right:6%;top:48%;font-size:15px;font-weight:900;color:#fff;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vip-qual{position:absolute;right:6%;top:60%;font-size:13px;font-weight:900;color:#a8d11e;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:82%}
+.vip-cod{position:absolute;right:6%;top:80%;font-size:9.5px;font-weight:800;color:#d1d5db;font-family:monospace;text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.vip-bar{background:#a8d11e;color:#1b1c1e;padding:7px 10px;font-size:11px;font-weight:900;text-align:center;letter-spacing:.3px}
 .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .st{padding:7px 4px;border-radius:8px;text-align:center;font-size:10.5px;font-weight:800}
 .st.free{background:linear-gradient(180deg,#a3e635 0%,#65a30d 100%);border:1.5px solid #ecfccb;color:#081426;font-weight:900;box-shadow:0 4px 0 #365314,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(255,255,255,.4)}
 .st.used{background:#090d12;border:1px solid rgba(255,255,255,.15);color:#64748b;text-decoration:line-through;box-shadow:inset 0 3px 6px rgba(0,0,0,.85)}
 .vip-warn{background:#fef3c7;color:#92400e;border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;margin-top:9px;text-align:center}
-.bc-box{background:#fff;border-radius:11px;padding:7px 9px 5px;margin-top:10px;text-align:center;cursor:pointer}
+.bc-mini{position:absolute;left:3.5%;top:71%;width:41%;background:#fff;border:1.5px solid #a8d11e;border-radius:8px;padding:3px 5px 2px;text-align:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .bc-hint{font-size:10px;font-weight:800;color:#1e40af;margin-top:2px}
 .cert{padding:9px 12px;border-radius:11px;font-size:12px;font-weight:800;margin-bottom:10px}
 .cert.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
@@ -62,7 +61,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div class='hdr'><div class='hdr-top'><div class='brand'>
 <div><div style='font-weight:900;font-size:15.5px;'>P.AND PADEL CLUB</div>
 <div id='hdrSub' style='font-size:11px;color:#cbd5e1;'>Area Riservata Soci</div></div></div>
-<span class='badge-upd'>Agg. 21/12 17:29</span></div>
+<span class='badge-upd'>Agg. 21/12 17:46</span></div>
 <div id='heroUser' style='display:none;margin-top:10px;'>
 <div style='display:flex;justify-content:space-between;align-items:center;'>
 <div><div id='pNome' style='font-size:17px;font-weight:900;'></div><span id='pTier' class='tier-pill'>CLUB MEMBER</span></div>
@@ -128,10 +127,10 @@ function matchPersona(breve,completo){const b=String(breve||'').trim();if(!b)ret
 function estraiCod(list,fallback){let res=fallback;list.forEach(function(m){const x=m.det.match(/(?:TP|TS|GC|N°|#)\s*[-:]?\s*[A-Z0-9\/-]+/i);if(x&&res===fallback)res=x.shift().replace(/\s+/g,'').toUpperCase();});return res;}
 function renderCert(u){if(!u.ci){if(u.cf)setHtml('boxCert','<div class="cert ok">Certificato / Note: '+u.cf+'</div>');else setHtml('boxCert','<div class="cert no">Certificato Medico: Non registrato in segreteria</div>');return;}
 const scad=new Date(u.ci+'T23:59:59');const diff=Math.ceil((scad-new Date())/86400000);if(diff<0)setHtml('boxCert','<div class="cert exp">Certificato Medico SCADUTO il '+u.cf+' — Consegna il rinnovo!</div>');else if(diff<=30)setHtml('boxCert','<div class="cert warn">Certificato in scadenza il '+u.cf+' (tra '+diff+' gg)</div>');else setHtml('boxCert','<div class="cert ok">Certificato Medico valido fino al '+u.cf+'</div>');}
-function drawCardPAnd(qual,cod,nome,tot,usate,lblSlot,extraTxt,withBc){let bar='',grid='',warn='',bc='';
-if(withBc){bc='<div class="bc-box" onclick="apriBarcodeModal(\''+cod+'\',\''+nome.replace(/'/g,'')+'\')">'+rawSvg128(cod,40)+'<div class="bc-hint">&#128269; Tocca per ingrandire al lettore del banco</div></div>';}
-if(tot>0){const res=Math.max(0,tot-usate);bar='<div class="vip-bar">SCHEDA '+qual+' • ACQUISTATE: '+tot+' • USATE: '+usate+' • RESIDUI: '+res+'</div>';let b='';for(let i=1;i<=tot;i++){if(i<=usate)b+='<div class="st used">USATA ('+i+')</div>';else b+='<div class="st free">'+lblSlot+' #'+i+'</div>';}grid='<div class="stamps">'+b+'</div>';if(res===1)warn='<div class="vip-warn">Ultimo ingresso disponibile: ricorda di rinnovare!</div>';else if(res===0)warn='<div class="vip-warn" style="background:#fee2e2;color:#991b1b;">Scheda completata (0 residui).</div>';}else if(extraTxt){bar='<div class="vip-bar">'+extraTxt+'</div>';}
-return '<div class="vip-card"><div class="vip-head"><div class="vip-nome">'+nome+'</div><div class="vip-qual">'+qual+'</div><div class="vip-cod">COD. TESSERA: '+cod+'</div></div>'+bc+bar+grid+warn+'</div>';}
+function drawCardPAnd(qual,cod,nome,tot,usate,lblSlot,extraTxt,withBc){let bar='',grid='',warn='',bc='';const codBase=cod.split('/').shift().trim();
+if(withBc){bc='<div class="bc-mini" onclick="apriBarcodeModal(\''+codBase+'\',\''+nome.replace(/'/g,'')+'\')">'+rawSvg128(codBase,22)+'</div>';}
+if(tot>0){const res=Math.max(0,tot-usate);bar='<div class="vip-bar">SCHEDA '+qual+' • ACQUISTATE: '+tot+' • USATE: '+usate+' • RESIDUI: '+res+'</div>';let b='';for(let i=1;i<=tot;i++){if(i<=usate)b+='<div class="st used">X USATA ('+i+')</div>';else b+='<div class="st free">'+lblSlot+' #'+i+'</div>';}grid='<div class="stamps" style="padding:10px;">'+b+'</div>';if(res===1)warn='<div class="vip-warn" style="margin:0 10px 10px;">Ultimo ingresso disponibile: ricorda di rinnovare!</div>';else if(res===0)warn='<div class="vip-warn" style="margin:0 10px 10px;background:#fee2e2;color:#991b1b;">Scheda completata (0 residui).</div>';}else if(extraTxt){bar='<div class="vip-bar">'+extraTxt+'</div>';}
+return '<div class="vip-card"><div class="vip-face"><div class="vip-nome">'+nome+'</div><div class="vip-qual">'+qual+'</div>'+bc+'<div class="vip-cod">COD. TIPOGRAFIA: '+cod+'</div></div>'+bar+grid+warn+'</div>';}
 function calcIniFor(u,movs){let q1=0,q2=0,wk={},mo={};const fil=movs.filter(function(m){return (!INI_CFG.da||m.d>=INI_CFG.da)&&(!INI_CFG.a||m.d<=INI_CFG.a);});
 fil.forEach(function(m){const t=(m.cat+' '+m.det+' '+m.o).toUpperCase(),wK=m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7),mK=m.d.slice(0,7);if(/PARTIT|CAMPO|TORNEO/i.test(t)){wk[wK]=(wk[wK]||0)+1;mo[mK]=(mo[mK]||0)+1;}
 INI_REG.forEach(function(r){const kws=r.kw.split(/[|,/]/).map(function(x){return x.trim();}).filter(Boolean);if(r.tp==='CAUSALE'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='ORARIO'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='EURO'&&parseFloat(r.kw)>0){const mul=Math.floor((m.pag||0)/parseFloat(r.kw));q1+=mul*r.q1;q2+=mul*r.q2;}});});
