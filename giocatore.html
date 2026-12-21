@@ -18,7 +18,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 .hk .v{font-size:16.5px;font-weight:900;color:#a8d11e}
 .hk .l{font-size:10px;text-transform:uppercase;color:#cbd5e1;margin-top:2px;font-weight:700}
 .tier-pill{display:inline-block;background:#a8d11e;color:#09182c;font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;margin-top:3px}
-.vip-card{background:linear-gradient(135deg,rgba(15,36,62,.9),rgba(26,64,110,.9)),url('tessera_bg.png') center/cover;color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(15,36,62,.24);border:1.5px solid rgba(168,209,30,.55)}
+.vip-card{background:linear-gradient(180deg,rgba(10,24,44,.32),rgba(10,24,44,.68)),url('tessera_bg.png') center/cover;color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(15,36,62,.24);border:1.5px solid rgba(168,209,30,.65)}
 .vip-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .vip-nome{font-size:17px;font-weight:900;letter-spacing:.3px}
 .vip-qual{font-size:11px;font-weight:800;color:#a8d11e;text-transform:uppercase;letter-spacing:.6px}
@@ -61,7 +61,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div class='hdr'><div class='hdr-top'><div class='brand'>
 <div><div style='font-weight:900;font-size:15.5px;'>P.AND PADEL CLUB</div>
 <div id='hdrSub' style='font-size:11px;color:#cbd5e1;'>Area Riservata Soci</div></div></div>
-<span class='badge-upd'>Agg. 21/12 13:30</span></div>
+<span class='badge-upd'>Agg. 21/12 14:58</span></div>
 <div id='heroUser' style='display:none;margin-top:10px;'>
 <div style='display:flex;justify-content:space-between;align-items:center;'>
 <div><div id='pNome' style='font-size:17px;font-weight:900;'></div><span id='pTier' class='tier-pill'>CLUB MEMBER</span></div>
@@ -89,12 +89,12 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div><label style='font-size:11px;font-weight:800;'>Data</label><input type='date' id='fData' onchange='renderCampi()'></div>
 <div><label style='font-size:11px;font-weight:800;'>Campo</label><select id='fCampo' onchange='renderCampi()'><option value='CAMPO 1'>Campo 1</option><option value='CAMPO 2'>Campo 2</option><option value='CAMPO 3'>Campo 3</option></select></div></div>
 <div id='listaSlot' class='slots-grid'></div></div>
-<div class='box'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;'><h3 style='margin:0;'>?? Tornei & Eventi</h3><div style='display:flex;gap:4px;'>
+if(withBc){bc='<div class="bc-box" onclick="apriBarcodeModal(\''+cod+'\',\''+nome.replace(/'/g,'')+'\')">'+rawSvg128(cod,40)+'<div class="bc-hint">&#128269; Tocca per ingrandire al lettore del banco</div></div>';}
 <button class='tbtn act' onclick="setFltTor('ALL',this)">Tutti</button><button class='tbtn' onclick="setFltTor('TOR',this)">Tornei</button><button class='tbtn' onclick="setFltTor('EV',this)">Eventi</button></div></div><div id='listaTornei'></div></div></div>
-<div id='tabMov' class='tab-sec' style='display:none;'><div class='box'><h3>?? Le Tue Attivita & Pagamenti</h3><div id='tbMov'></div></div></div>
+<div id='tabMov' class='tab-sec' style='display:none;'><div class='box'><h3> Le Tue Attivita & Pagamenti</h3><div id='tbMov'></div></div></div>
 </div></div>
-<div id='navBar' class='nav-bar'><div class='nav-it act' onclick="apriTab('tabTess',this)"><span class='ic'>??</span>Tessere</div><div class='nav-it' onclick="apriTab('tabChal',this)"><span class='ic'>??</span>Challenge</div>
-<div class='nav-it' onclick="apriTab('tabCampi',this)"><span class='ic'>??</span>Campi</div><div class='nav-it' onclick="apriTab('tabMov',this)"><span class='ic'>??</span>Storico</div></div>
+<div id='navBar' class='nav-bar'><div class='nav-it act' onclick="apriTab('tabTess',this)"><span class='ic'></span>Tessere</div><div class='nav-it' onclick="apriTab('tabChal',this)"><span class='ic'></span>Challenge</div>
+<div class='nav-it' onclick="apriTab('tabCampi',this)"><span class='ic'></span>Campi</div><div class='nav-it' onclick="apriTab('tabMov',this)"><span class='ic'></span>Storico</div></div>
 <div id='bcModal' class='modal-bc' onclick="this.style.display='none'"><div class='modal-card' onclick='event.stopPropagation()'><div style='font-size:12px;font-weight:900;color:#15345c;'>MOSTRA AL LETTORE DEL BANCO</div>
 <div id='bcModalNome' style='font-size:16px;font-weight:900;margin:4px 0 12px;'></div><div id='bcModalSvg' style='background:#fff;padding:12px;border:2px solid #0f172a;border-radius:14px;'></div><button onclick="document.getElementById('bcModal').style.display='none'" style='margin-top:14px;background:#334155;'>Chiudi</button></div></div>
 <script>window.onerror=function(m,u,l){var e=document.getElementById('err');if(e)e.innerText='ERRORE RIGA '+l+': '+m;};</script>
@@ -127,7 +127,7 @@ function estraiCod(list,fallback){let res=fallback;list.forEach(function(m){cons
 function renderCert(u){if(!u.ci){if(u.cf)setHtml('boxCert','<div class="cert ok">Certificato / Note: '+u.cf+'</div>');else setHtml('boxCert','<div class="cert no">Certificato Medico: Non registrato in segreteria</div>');return;}
 const scad=new Date(u.ci+'T23:59:59');const diff=Math.ceil((scad-new Date())/86400000);if(diff<0)setHtml('boxCert','<div class="cert exp">Certificato Medico SCADUTO il '+u.cf+' — Consegna il rinnovo!</div>');else if(diff<=30)setHtml('boxCert','<div class="cert warn">Certificato in scadenza il '+u.cf+' (tra '+diff+' gg)</div>');else setHtml('boxCert','<div class="cert ok">Certificato Medico valido fino al '+u.cf+'</div>');}
 function drawCardPAnd(qual,cod,nome,tot,usate,lblSlot,extraTxt,withBc){let bar='',grid='',warn='',bc='';
-if(withBc){bc='<div class="bc-box" onclick="apriBarcodeModal(\''+cod+'\',\''+nome.replace(/'/g,'')+'\')">'+rawSvg128(cod,40)+'<div class="bc-hint">Tocca per ingrandire al lettore del banco</div></div>';}
+if(withBc){bc='<div class="bc-box" onclick="apriBarcodeModal(\''+cod+'\',\''+nome.replace(/'/g,'')+'\')">'+rawSvg128(cod,40)+'<div class="bc-hint">&#128269; Tocca per ingrandire al lettore del banco</div></div>';}
 if(tot>0){const res=Math.max(0,tot-usate);bar='<div class="vip-bar">SCHEDA '+qual+' • ACQUISTATE: '+tot+' • USATE: '+usate+' • RESIDUI: '+res+'</div>';let b='';for(let i=1;i<=tot;i++){if(i<=usate)b+='<div class="st used">USATA ('+i+')</div>';else b+='<div class="st free">'+lblSlot+' #'+i+'</div>';}grid='<div class="stamps">'+b+'</div>';if(res===1)warn='<div class="vip-warn">Ultimo ingresso disponibile: ricorda di rinnovare!</div>';else if(res===0)warn='<div class="vip-warn" style="background:#fee2e2;color:#991b1b;">Scheda completata (0 residui).</div>';}else if(extraTxt){bar='<div class="vip-bar">'+extraTxt+'</div>';}
 return '<div class="vip-card"><div class="vip-top"><div><div class="vip-nome">'+nome+'</div><div class="vip-qual">'+qual+'</div><div class="vip-cod">COD. TESSERA: '+cod+'</div></div></div>'+bc+bar+grid+warn+'</div>';}
 function calcIniFor(u,movs){let q1=0,q2=0,wk={},mo={};const fil=movs.filter(function(m){return (!INI_CFG.da||m.d>=INI_CFG.da)&&(!INI_CFG.a||m.d<=INI_CFG.a);});
@@ -137,11 +137,11 @@ INI_REG.forEach(function(r){const sg=parseInt(r.kw,10)||0;if(r.tp==='SETTIMANA'&
 function renderProfiloEIniziativa(u,miei,cod){const totAct=miei.length,totPart=miei.filter(function(m){return /PARTIT|CAMPO|TORNEO/i.test(m.cat+' '+m.det);}).length,totLez=miei.filter(function(m){return /LEZ/i.test(m.cat+' '+m.det);}).length;
 const lastD=miei.length?miei[0].df:'Nessuna';const wks=[...new Set(miei.map(function(m){return m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7);}))];const streak=wks.length;
 const tier=totAct>=30?'VIP GOLD MEMBER':(totAct>=10?'SILVER PLAYER':'CLUB MEMBER');setTxt('pTier',tier);
-let sH='<h3>Le Tue Statistiche Club</h3><div class="grid2"><div class="stat-c"><div class="sv">'+totPart+'</div><div class="sl">Partite &amp; Tornei</div></div><div class="stat-c"><div class="sv">'+totLez+'</div><div class="sl">Lezioni Svolte</div></div><div class="stat-c"><div class="sv">'+streak+'</div><div class="sl">Settimane Attive</div></div><div class="stat-c"><div class="sv" style="font-size:15px;padding-top:5px;">'+lastD+'</div><div class="sl">Ultimo Ingresso</div></div></div>';
+let sH='<h3>&#128202; Le Tue Statistiche Club</h3><div class="grid2"><div class="stat-c"><div class="sv">'+totPart+'</div><div class="sl">Partite &amp; Tornei</div></div><div class="stat-c"><div class="sv">'+totLez+'</div><div class="sl">Lezioni Svolte</div></div><div class="stat-c"><div class="sv">'+streak+'</div><div class="sl">Settimane Attive</div></div><div class="stat-c"><div class="sv" style="font-size:15px;padding-top:5px;">'+lastD+'</div><div class="sl">Ultimo Ingresso</div></div></div>';
 setHtml('boxStats',sH);if(!INI_CFG||INI_CFG.st!=='ATTIVA'){setHtml('boxIni','<h3>Nessuna Iniziativa Attiva</h3><p style="font-size:13px;color:#64748b;margin:0;">Al momento non ci sono contest attivi.</p>');return;}
 const myI=calcIniFor(u,miei);let iH='<h3>'+INI_CFG.tit+'</h3>';if(INI_CFG.sub)iH+='<div style="font-size:12.5px;color:#475569;margin-bottom:10px;">'+INI_CFG.sub+'</div>';
 iH+='<div class="grid2" style="margin-bottom:10px;"><div class="stat-c" style="border-color:#a8d11e;"><div class="sv" style="color:#15803d;">'+myI.q1+'</div><div class="sl">'+(INI_CFG.v1||'Punti')+'</div></div>';
-if(INI_CFG.v2)iH+='<div class="stat-c" style="border-color:#facc15;background:#fefce8;"><div class="sv" style="color:#b45309;">'+myI.q2+'</div><div class="sl">'+INI_CFG.v2+'</div></div>';iH+='</div>';
+if(INI_CFG.jk)iH+='<div style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:10px;padding:9px;font-size:12px;font-weight:800;margin-bottom:10px;">&#127942; Montepremi: '+INI_CFG.jk+'</div>';
 if(INI_CFG.mod==='BIGLIETTI'&&(myI.q1>0||myI.q2>0)){let tk='';if(myI.q1>0)tk+=INI_CFG.v1+': <b>'+cod+'-N01 .. N'+String(myI.q1).padStart(2,'0')+'</b>';if(myI.q2>0)tk+='<br>'+INI_CFG.v2+': <b>'+cod+'-O01 .. O'+String(myI.q2).padStart(2,'0')+'</b>';iH+='<div style="background:#f8fafc;border:1.5px dashed #84cc16;border-radius:11px;padding:9px;font-size:12px;margin-bottom:10px;">'+tk+'</div>';}
 if(INI_CFG.mod==='PUNTI'&&INI_PR.length){const nextP=INI_PR.find(function(p){return parseInt(p.sg,10)>myI.q1;});if(nextP){const trg=parseInt(nextP.sg,10),pct=Math.min(100,Math.round((myI.q1/trg)*100));iH+='<div style="font-size:12px;font-weight:800;margin-bottom:4px;">Prossimo Traguardo ('+trg+'): '+nextP.ds+' ('+pct+'%)</div><div style="background:#e2e8f0;height:8px;border-radius:99px;overflow:hidden;margin-bottom:10px;"><div style="background:#16a34a;height:100%;width:'+pct+'%;"></div></div>';}}
 if(INI_CFG.mod==='CLASSIFICA'){const rk=CLI.map(function(c){const cm=MOV.filter(function(m){return matchPersona(m.cli,c.n);});const r=calcIniFor(c,cm);return{n:c.n,tot:r.q1+r.q2*3};}).sort(function(a,b){return b.tot-a.tot;});const pos=rk.findIndex(function(x){return x.n===u.n;})+1;if(pos>0)iH+='<div style="background:#dbeafe;color:#1e40af;padding:9px;border-radius:10px;font-weight:800;font-size:12.5px;margin-bottom:10px;">Posizione in classifica: #'+pos+'° su '+rk.length+' soci</div>';}
