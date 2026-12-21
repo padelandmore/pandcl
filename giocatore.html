@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#1e3a5
 </style></head><body>
 <div class='hdr'><div class='hdr-left'>
 <img src='logo_club.png' class='logo' onerror="this.style.display='none'">
-<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 21/12 09:42</small></div>
+<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 21/12 09:48</small></div>
 <div class='box' id='lBox'><h3 style='margin-top:0;'>Accesso Personale Giocatore</h3>
 <label>Email o Numero di Cellulare registrato</label><input id='uId' autocomplete='username' placeholder='es. mario@email.it oppure 3331234567'>
 <label>PIN Personale (6 cifre)</label><input id='uPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='6' placeholder='••••••'>
@@ -103,11 +103,11 @@ if(res===1)warn='<div class="vip-warn">?? Ultimo ingresso disponibile: ricorda d
 else if(res===0)warn='<div class="vip-warn" style="background:#fee2e2;color:#991b1b;">Scheda completata (0 residui).</div>';}
 else if(extraTxt){bar='<div class="vip-bar">'+extraTxt+'</div>';}
 return '<div class="vip-card"><div class="vip-top"><div class="vip-info"><div class="vip-nome">'+nome+'</div><div class="vip-qual">'+qual+'</div><div class="vip-cod">COD. TIPOGRAFIA: '+cod+'</div></div></div>'+bar+grid+warn+'</div>';}
-function accedi(auto){
-const id=document.getElementById('uId').value.trim().toLowerCase();
+function accedi(auto){try{
+const id=document.getElementById('uId').value.trim().toLowerCase().replace(/\s+/g,'');
 const pin=document.getElementById('uPin').value.trim();
 if(!id||!pin){if(!auto)document.getElementById('err').innerText='Inserisci contatto e PIN';return;}
-const uIdx=CLI.findIndex(function(x){return x.p===pin&&x.c.includes(id);});
+const uIdx=CLI.findIndex(function(x){const pOk=(x.p===pin||x.p.padStart(6,'0')===pin.padStart(6,'0'));return pOk&&x.c.replace(/\s+/g,'').includes(id);});
 if(uIdx<0){if(!auto)document.getElementById('err').innerText='Contatto o PIN non validi';return;}
 const u=CLI[uIdx];
 try{if(document.getElementById('chkRem').checked){localStorage.setItem('pand_id',id);localStorage.setItem('pand_pin',pin);}
@@ -145,7 +145,7 @@ tH+=drawCardPAnd('GIFT CARD DIGITALE',g.cod,u.n,0,0,'',barGc);});
 document.getElementById('boxTessere').innerHTML=tH;
 renderProfiloEIniziativa(u,miei,codAnag);
 document.getElementById('tbMov').innerHTML=h||'<tr><td colspan=4>Nessun movimento</td></tr>';
-renderCampi();renderTornei();}
+renderCampi();renderTornei();}catch(e){document.getElementById('err').innerText='Errore JS: '+e.message;}}
 const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
 function svgBarcode128(txt){const s=String(txt||'').replace(/[^ -~]/g,'');if(!s)return '';let sum=104,pat=C128[104];for(let i=0;i<s.length;i++){const v=s.charCodeAt(i)-32;sum+=v*(i+1);pat+=C128[v];}pat+=C128[sum%103]+C128[106];let x=10,rects='';
 for(let i=0;i<pat.length;i++){const w=parseInt(pat.charAt(i),10)*2;if(i%2===0)rects+='<rect x="'+x+'" y="4" width="'+w+'" height="44" fill="#000"/>';x+=w;}
