@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#1e3a5
 </style></head><body>
 <div class='hdr'><div class='hdr-left'>
 <img src='logo_club.png' class='logo' onerror="this.style.display='none'">
-<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 21/12 09:48</small></div>
+<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 21/12 09:57</small></div>
 <div class='box' id='lBox'><h3 style='margin-top:0;'>Accesso Personale Giocatore</h3>
 <label>Email o Numero di Cellulare registrato</label><input id='uId' autocomplete='username' placeholder='es. mario@email.it oppure 3331234567'>
 <label>PIN Personale (6 cifre)</label><input id='uPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='6' placeholder='••••••'>
@@ -81,113 +81,69 @@ const WA='https://wa.me/393715843856';
 const APP_URL='https://padelandmore.github.io/pandcl/giocatore.html';
 let ME=null;let FLT_TOR='ALL';
 const FASCE=['09:00 - 10:30','10:30 - 12:00','12:00 - 13:30','15:00 - 16:30','15:30 - 17:00','16:30 - 18:00','18:00 - 19:30','19:30 - 21:00','21:00 - 22:30'];
-function rangeMin(s){const a=String(s||'').match(/(\d{1,2}[:.]\d{2})/g);if(!a||!a.length)return{i:-1,f:-1};
-const p1=a.shift().split(/[:.]/);const i=parseInt(p1.shift(),10)*60+parseInt(p1.shift(),10);let f=i+90;
-if(a.length){const p2=a.shift().split(/[:.]/);f=parseInt(p2.shift(),10)*60+parseInt(p2.shift(),10);}return{i:i,f:f};}
-function matchPersona(breve,completo){const b=String(breve||'').trim();if(!b)return false;
-if(b===completo||completo.includes(b)||b.includes(completo))return true;
-const wb=b.split(/\s+/).filter(function(x){return x.length>=2;});return wb.length>=2&&wb.every(function(w){return completo.includes(w);});}
+const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function svgBarcode128(txt){const s=String(txt||'').replace(/[^ -~]/g,'');if(!s)return '';let sum=104,pat=C128[104];for(let i=0;i<s.length;i++){const v=s.charCodeAt(i)-32;sum+=v*(i+1);pat+=C128[v];}pat+=C128[sum%103]+C128[106];let x=10,rects='';
+for(let i=0;i<pat.length;i++){const w=parseInt(pat.charAt(i),10)*2;if(i%2===0)rects+='<rect x="'+x+'" y="4" width="'+w+'" height="44" fill="#000"/>';x+=w;}
+return '<div style="background:#fff;padding:6px 8px 4px;border-radius:8px;border:1px solid #cbd5e1;text-align:center;margin-bottom:10px;"><svg viewBox="0 0 '+(x+10)+' 50" style="width:100%;max-width:250px;height:46px;display:block;margin:0 auto;">'+rects+'</svg><div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#0f172a;margin-top:2px;">'+s+'</div></div>';}
+function rangeMin(s){const a=String(s||'').match(/(\d{1,2}[:.]\d{2})/g);if(!a||!a.length)return{i:-1,f:-1};const p1=a.shift().split(/[:.]/);const i=parseInt(p1.shift(),10)*60+parseInt(p1.shift(),10);let f=i+90;if(a.length){const p2=a.shift().split(/[:.]/);f=parseInt(p2.shift(),10)*60+parseInt(p2.shift(),10);}return{i:i,f:f};}
+function matchPersona(breve,completo){const b=String(breve||'').trim();if(!b)return false;if(b===completo||completo.includes(b)||b.includes(completo))return true;const wb=b.split(/\s+/).filter(function(x){return x.length>=2;});return wb.length>=2&&wb.every(function(w){return completo.includes(w);});}
 function estraiCod(list,fallback){let res=fallback;list.forEach(function(m){const x=m.det.match(/(?:TP|TS|GC|N°|#)\s*[-:]?\s*[A-Z0-9\/-]+/i);if(x&&res===fallback)res=x.shift().replace(/\s+/g,'').toUpperCase();});return res;}
-function renderCert(u){const el=document.getElementById('boxCert');if(!u.ci){
-if(u.cf)el.innerHTML='<div class="cert ok">?? Certificato Medico / Note: '+u.cf+'</div>';
-else el.innerHTML='<div class="cert no">? Certificato Medico: Non ancora registrato in segreteria</div>';return;}
-const scad=new Date(u.ci+'T23:59:59');const diff=Math.ceil((scad-new Date())/86400000);
-if(diff<0)el.innerHTML='<div class="cert exp">?? Certificato Medico SCADUTO il '+u.cf+' — Consegna il rinnovo in segreteria!</div>';
-else if(diff<=30)el.innerHTML='<div class="cert warn">?? Certificato Medico in scadenza il '+u.cf+' (tra '+diff+' giorni) — Ricorda il rinnovo!</div>';
-else el.innerHTML='<div class="cert ok">?? Certificato Medico: Valido fino al '+u.cf+'</div>';}
-function drawCardPAnd(qual,cod,nome,tot,usate,lblSlot,extraTxt){let bar='',grid='',warn='';
-if(tot>0){const res=Math.max(0,tot-usate);bar='<div class="vip-bar">SCHEDA '+qual+' • ACQUISTATE: '+tot+' • USATE: '+usate+' • RESIDUI: '+res+'</div>';
-let b='';for(let i=1;i<=tot;i++){if(i<=usate){b+='<div class="st used">? USATA ('+i+')</div>';}else{b+='<div class="st free">'+lblSlot+' #'+i+'</div>';}}
-grid='<div class="stamps">'+b+'</div>';
-if(res===1)warn='<div class="vip-warn">?? Ultimo ingresso disponibile: ricorda di rinnovare in segreteria!</div>';
-else if(res===0)warn='<div class="vip-warn" style="background:#fee2e2;color:#991b1b;">Scheda completata (0 residui).</div>';}
-else if(extraTxt){bar='<div class="vip-bar">'+extraTxt+'</div>';}
-return '<div class="vip-card"><div class="vip-top"><div class="vip-info"><div class="vip-nome">'+nome+'</div><div class="vip-qual">'+qual+'</div><div class="vip-cod">COD. TIPOGRAFIA: '+cod+'</div></div></div>'+bar+grid+warn+'</div>';}
+function renderCert(u){const el=document.getElementById('boxCert');if(!u.ci){if(u.cf)el.innerHTML='<div class="cert ok">Certificato Medico / Note: '+u.cf+'</div>';else el.innerHTML='<div class="cert no">Certificato Medico: Non ancora registrato in segreteria</div>';return;}
+const scad=new Date(u.ci+'T23:59:59');const diff=Math.ceil((scad-new Date())/86400000);if(diff<0)el.innerHTML='<div class="cert exp">Certificato Medico SCADUTO il '+u.cf+' — Consegna il rinnovo in segreteria!</div>';else if(diff<=30)el.innerHTML='<div class="cert warn">Certificato Medico in scadenza il '+u.cf+' (tra '+diff+' giorni) — Ricorda il rinnovo!</div>';else el.innerHTML='<div class="cert ok">Certificato Medico: Valido fino al '+u.cf+'</div>';}
+function drawCardPAnd(qual,cod,nome,tot,usate,lblSlot,extraTxt){let bar='',grid='',warn='';if(tot>0){const res=Math.max(0,tot-usate);bar='<div class="vip-bar">SCHEDA '+qual+' • ACQUISTATE: '+tot+' • USATE: '+usate+' • RESIDUI: '+res+'</div>';let b='';for(let i=1;i<=tot;i++){if(i<=usate)b+='<div class="st used">USATA ('+i+')</div>';else b+='<div class="st free">'+lblSlot+' #'+i+'</div>';}grid='<div class="stamps">'+b+'</div>';if(res===1)warn='<div class="vip-warn">Ultimo ingresso disponibile: ricorda di rinnovare in segreteria!</div>';else if(res===0)warn='<div class="vip-warn" style="background:#fee2e2;color:#991b1b;">Scheda completata (0 residui).</div>';}else if(extraTxt){bar='<div class="vip-bar">'+extraTxt+'</div>';}
+return '<div class="vip-card"><div class="vip-top"><div class="vip-info"><div class="vip-nome">'+nome+'</div><div class="vip-qual">'+qual+'</div><div class="vip-cod">COD. TESSERA: '+cod+'</div></div></div>'+bar+grid+warn+'</div>';}
+function calcIniFor(u,movs){let q1=0,q2=0,wk={},mo={};const fil=movs.filter(function(m){return (!INI_CFG.da||m.d>=INI_CFG.da)&&(!INI_CFG.a||m.d<=INI_CFG.a);});
+fil.forEach(function(m){const t=(m.cat+' '+m.det+' '+m.o).toUpperCase(),wK=m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7),mK=m.d.slice(0,7);if(/PARTIT|CAMPO|TORNEO/i.test(t)){wk[wK]=(wk[wK]||0)+1;mo[mK]=(mo[mK]||0)+1;}
+INI_REG.forEach(function(r){const kws=r.kw.split(/[|,/]/).map(function(x){return x.trim();}).filter(Boolean);if(r.tp==='CAUSALE'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='ORARIO'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='EURO'&&parseFloat(r.kw)>0){const mul=Math.floor((m.pag||0)/parseFloat(r.kw));q1+=mul*r.q1;q2+=mul*r.q2;}});});
+INI_REG.forEach(function(r){const sg=parseInt(r.kw,10)||0;if(r.tp==='SETTIMANA'&&sg>0)Object.values(wk).forEach(function(c){if(c>=sg){q1+=r.q1;q2+=r.q2;}});if(r.tp==='MESE'&&sg>0)Object.values(mo).forEach(function(c){if(c>=sg){q1+=r.q1;q2+=r.q2;}});});INI_BON.forEach(function(b){if(matchPersona(b.n,u.n)){q1+=b.q1;q2+=b.q2;}});return{q1:Math.max(0,Math.round(q1)),q2:Math.max(0,Math.round(q2))};}
+function renderProfiloEIniziativa(u,miei,cod){const totAct=miei.length,totPart=miei.filter(function(m){return /PARTIT|CAMPO|TORNEO/i.test(m.cat+' '+m.det);}).length,totLez=miei.filter(function(m){return /LEZ/i.test(m.cat+' '+m.det);}).length;
+const lastD=miei.length?miei[0].df:'Nessuna';const wks=[...new Set(miei.map(function(m){return m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7);}))];const streak=wks.length;
+const tier=totAct>=30?'VIP GOLD MEMBER':(totAct>=10?'SILVER PLAYER':'CLUB MEMBER');
+let sH='<div style="margin-bottom:8px;"><h4 style="margin:0;color:#183a5f;">Il Mio Profilo Giocatore</h4><div style="font-size:12px;font-weight:800;color:#2e7559;margin-top:2px;">'+tier+' • Tessera '+cod+'</div></div>'+svgBarcode128(cod);
+sH+='<div class="grid"><div class="card"><div class="lbl">Partite / Tornei</div><div class="val">'+totPart+'</div></div><div class="card"><div class="lbl">Lezioni Svolte</div><div class="val">'+totLez+'</div></div><div class="card"><div class="lbl">Settimane Attive</div><div class="val">'+streak+'</div></div><div class="card"><div class="lbl">Ultimo Ingresso</div><div class="val" style="font-size:13px;">'+lastD+'</div></div></div>';
+document.getElementById('boxStats').innerHTML=sH;
+const boxI=document.getElementById('boxIni');if(!INI_CFG||INI_CFG.st!=='ATTIVA'){boxI.style.display='none';return;}boxI.style.display='block';
+const myI=calcIniFor(u,miei);let iH='<h4 style="margin:0 0 4px;color:#183a5f;">'+INI_CFG.tit+'</h4>';
+if(INI_CFG.sub)iH+='<div style="font-size:12px;color:#475569;margin-bottom:10px;">'+INI_CFG.sub+'</div>';
+iH+='<div class="grid"><div class="card" style="border-color:#a8d11e;"><div class="lbl">'+(INI_CFG.v1||'Punti')+'</div><div class="val" style="color:#183a5f;">'+myI.q1+'</div></div>';
+if(INI_CFG.v2)iH+='<div class="card" style="border-color:#facc15;background:#fefce8;"><div class="lbl">'+INI_CFG.v2+'</div><div class="val" style="color:#b45309;">'+myI.q2+'</div></div>';
+iH+='</div>';
+if(INI_CFG.mod==='BIGLIETTI'&&(myI.q1>0||myI.q2>0)){let tk='';if(myI.q1>0)tk+=INI_CFG.v1+': <b>'+cod+'-N01 .. N'+String(myI.q1).padStart(2,'0')+'</b> ';if(myI.q2>0)tk+=' | '+INI_CFG.v2+': <b>'+cod+'-O01 .. O'+String(myI.q2).padStart(2,'0')+'</b>';iH+='<div style="background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:8px;font-size:11.5px;margin-bottom:8px;">'+tk+'</div>';}
+if(INI_CFG.mod==='PUNTI'&&INI_PR.length){const nextP=INI_PR.find(function(p){return parseInt(p.sg,10)>myI.q1;});if(nextP){const trg=parseInt(nextP.sg,10),pct=Math.min(100,Math.round((myI.q1/trg)100));iH+='<div style="font-size:12px;font-weight:700;margin-bottom:4px;">Prossimo Traguardo ('+trg+' '+(INI_CFG.v1||'pt')+'): '+nextP.ds+' ('+pct+'%)</div><div style="background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;"><div style="background:#2e7559;height:100%;width:'+pct+'%;"></div></div>';}}
+if(INI_CFG.mod==='CLASSIFICA'){const rk=CLI.map(function(c){const cm=MOV.filter(function(m){return matchPersona(m.cli,c.n);});const r=calcIniFor(c,cm);return{n:c.n,tot:r.q1+r.q2*3};}).sort(function(a,b){return b.tot-a.tot;});const pos=rk.findIndex(function(x){return x.n===u.n;})+1;if(pos>0)iH+='<div style="background:#dbeafe;color:#1e40af;padding:8px;border-radius:8px;font-weight:800;font-size:12.5px;margin-bottom:8px;">La tua posizione in classifica: #'+pos+'° su '+rk.length+' soci</div>';}
+if(INI_CFG.jk)iH+='<div style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:8px;padding:8px;font-size:12px;font-weight:800;margin-bottom:8px;">Montepremi / Jackpot: '+INI_CFG.jk+'</div>';
+if(INI_REG.length){iH+='<div style="font-size:11.5px;color:#334155;margin-top:6px;"><b>Come guadagnare punti/biglietti:</b><ul style="margin:4px 0 6px;padding-left:18px;">';INI_REG.forEach(function(r){if(r.ds)iH+='<li>'+r.ds+'</li>';});iH+='</ul></div>';}
+if(INI_PR.length){iH+='<div style="font-size:11.5px;color:#334155;"><b>Premi & Traguardi:</b><ul style="margin:4px 0 0;padding-left:18px;">';INI_PR.forEach(function(p){iH+='<li><b>'+p.sg+':</b> '+p.ds+'</li>';});iH+='</ul></div>';}
+boxI.innerHTML=iH;}
 function accedi(auto){try{
 const id=document.getElementById('uId').value.trim().toLowerCase().replace(/\s+/g,'');
 const pin=document.getElementById('uPin').value.trim();
 if(!id||!pin){if(!auto)document.getElementById('err').innerText='Inserisci contatto e PIN';return;}
 const uIdx=CLI.findIndex(function(x){const pOk=(x.p===pin||x.p.padStart(6,'0')===pin.padStart(6,'0'));return pOk&&x.c.replace(/\s+/g,'').includes(id);});
 if(uIdx<0){if(!auto)document.getElementById('err').innerText='Contatto o PIN non validi';return;}
-const u=CLI[uIdx];
-try{if(document.getElementById('chkRem').checked){localStorage.setItem('pand_id',id);localStorage.setItem('pand_pin',pin);}
-else{localStorage.removeItem('pand_id');localStorage.removeItem('pand_pin');}}catch(e){}
+const u=CLI[uIdx];try{if(document.getElementById('chkRem').checked){localStorage.setItem('pand_id',id);localStorage.setItem('pand_pin',pin);}else{localStorage.removeItem('pand_id');localStorage.removeItem('pand_pin');}}catch(e){}
 ME=u;document.getElementById('lBox').style.display='none';document.getElementById('app').style.display='block';
-const resP=Math.max(0,(u.pa||0)-(u.ps||0));
-document.getElementById('pNome').innerText=u.n;document.getElementById('kPart').innerText=resP;
-document.getElementById('kLez').innerText=u.l||0;document.getElementById('kGrp').innerText=u.g||'GIOCATORE';
-renderCert(u);
+const resP=Math.max(0,(u.pa||0)-(u.ps||0));document.getElementById('pNome').innerText=u.n;document.getElementById('kPart').innerText=resP;document.getElementById('kLez').innerText=u.l||0;document.getElementById('kGrp').innerText=u.g||'GIOCATORE';renderCert(u);
 const oggi=new Date().toISOString().slice(0,10);document.getElementById('fData').value=oggi;
 const seenM={},miei=MOV.filter(function(m){if(!matchPersona(m.cli,u.n))return false;const k=m.d+'|'+String(m.o||'').slice(0,13)+'|'+m.det.trim();if(seenM[k])return false;seenM[k]=1;return true;});
 const futuri=miei.filter(function(m){return m.d>=oggi;}).sort(function(a,b){return (a.d+a.o).localeCompare(b.d+b.o);});
-if(futuri.length){document.getElementById('boxPross').style.display='block';let pOut='';
-futuri.forEach(function(m){const wTxt=encodeURIComponent('Ciao P.AND Club, ti scrivo per la mia prenotazione del '+m.df+' ('+m.det+(m.o?' '+m.o:'')+') — '+u.n);
-pOut+='<div class="slot" style="background:#fff;"><div><b>'+m.df+(m.o?' • '+m.o:'')+'</b><br><small style="color:#166534;font-weight:700;">'+m.det+'</small></div><a href="'+WA+'?text='+wTxt+'" target="_blank"><button style="padding:6px 10px;font-size:11.5px;background:#15803d;">Avvisa / Modifica</button></a></div>';});
-document.getElementById('listaPross').innerHTML=pOut;}else{document.getElementById('boxPross').style.display='none';}
-let sosp=0,usateL=0,stopLez=false,h='';
-miei.forEach(function(m){sosp+=m.res;const uTxt=(m.cat+' '+m.det).toUpperCase();
-if(!stopLez&&uTxt.includes('LEZ')){if(m.tot>0)stopLez=true;else if(m.pag===0)usateL++;}
-h+='<tr><td>'+m.df+'</td><td>'+m.det+(m.o?' ('+m.o+')':'')+'</td><td>'+m.pag.toFixed(2)+' €</td><td>'+m.st+'</td></tr>';});
+if(futuri.length){document.getElementById('boxPross').style.display='block';let pOut='';futuri.forEach(function(m){const wTxt=encodeURIComponent('Ciao P.AND Club, ti scrivo per la mia prenotazione del '+m.df+' ('+m.det+(m.o?' '+m.o:'')+') — '+u.n);pOut+='<div class="slot" style="background:#fff;"><div><b>'+m.df+(m.o?' • '+m.o:'')+'</b><br><small style="color:#166534;font-weight:700;">'+m.det+'</small></div><a href="'+WA+'?text='+wTxt+'" target="_blank"><button style="padding:6px 10px;font-size:11.5px;background:#15803d;">Avvisa / Modifica</button></a></div>';});document.getElementById('listaPross').innerHTML=pOut;}else{document.getElementById('boxPross').style.display='none';}
+let sosp=0,usateL=0,stopLez=false,h='';miei.forEach(function(m){sosp+=m.res;const uTxt=(m.cat+' '+m.det).toUpperCase();if(!stopLez&&uTxt.includes('LEZ')){if(m.tot>0)stopLez=true;else if(m.pag===0)usateL++;}h+='<tr><td>'+m.df+'</td><td>'+m.det+(m.o?' ('+m.o+')':'')+'</td><td>'+m.pag.toFixed(2)+' €</td><td>'+m.st+'</td></tr>';});
 document.getElementById('kSosp').innerText=sosp.toFixed(2)+' €';document.getElementById('kSosp').style.color=sosp>0?'#dc2626':'#15803d';
-const codAnag=u.nt||('AN-'+(u.row||(uIdx+2)));
-const sufCar=(u.tc||0)>1?' / CARNET #'+u.tc:'';
-const codPart=estraiCod(miei.filter(function(m){return /TESSER|CARNET|PARTIT/i.test(m.cat+' '+m.det);}),codAnag+' / CARNET');
-const codLez=estraiCod(miei.filter(function(m){return /LEZ|PACCHETT/i.test(m.cat+' '+m.det);}),codAnag+' / LEZ');
-const totLez=(u.l||0)+usateL;
-const qualGrp=u.g?(u.g.includes('JUNIOR')||u.g.includes('AGONIST')?'ATLETA '+u.g:u.g):'';
+const codAnag=u.nt||('AN-'+(u.row||(uIdx+2)));const sufCar=(u.tc||0)>1?' / CARNET #'+u.tc:'';const codPart=estraiCod(miei.filter(function(m){return /TESSER|CARNET|PARTIT/i.test(m.cat+' '+m.det);}),codAnag+' / CARNET');const codLez=estraiCod(miei.filter(function(m){return /LEZ|PACCHETT/i.test(m.cat+' '+m.det);}),codAnag+' / LEZ');const totLez=(u.l||0)+usateL;const qualGrp=u.g?(u.g.includes('JUNIOR')||u.g.includes('AGONIST')?'ATLETA '+u.g:u.g):'';
 let tH=drawCardPAnd('TESSERA SOCIO',codAnag,u.n,0,0,'','TESSERA SOCIO UFFICIALE • P.AND PADEL & MORE');
-if(qualGrp){tH+=drawCardPAnd(qualGrp,codAnag+' / CORSO',u.n,totLez,usateL,'LEZIONE',totLez>0?'':'CORSO ATTIVO • '+qualGrp);}
-else if(totLez>0){tH+=drawCardPAnd('PACCHETTO LEZIONI',codLez,u.n,totLez,usateL,'LEZIONE','');}
+if(qualGrp){tH+=drawCardPAnd(qualGrp,codAnag+' / CORSO',u.n,totLez,usateL,'LEZIONE',totLez>0?'':'CORSO ATTIVO • '+qualGrp);}else if(totLez>0){tH+=drawCardPAnd('PACCHETTO LEZIONI',codLez,u.n,totLez,usateL,'LEZIONE','');}
 if((u.pa||0)>0||(u.ps||0)>0)tH+=drawCardPAnd('CARNET PARTITE',codPart+sufCar,u.n,Math.max(u.pa||0,u.ps||0),u.ps||0,'PARTITA','');
-GIFT.filter(function(g){return matchPersona(g.ben,u.n);}).forEach(function(g){
-const barGc='GIFT CARD '+g.st+' • VALORE: '+g.val.toFixed(2)+' € • USATO: '+g.usa.toFixed(2)+' € • RESIDUO: '+g.res.toFixed(2)+' €';
-tH+=drawCardPAnd('GIFT CARD DIGITALE',g.cod,u.n,0,0,'',barGc);});
-document.getElementById('boxTessere').innerHTML=tH;
-renderProfiloEIniziativa(u,miei,codAnag);
-document.getElementById('tbMov').innerHTML=h||'<tr><td colspan=4>Nessun movimento</td></tr>';
-renderCampi();renderTornei();}catch(e){document.getElementById('err').innerText='Errore JS: '+e.message;}}
-const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
-function svgBarcode128(txt){const s=String(txt||'').replace(/[^ -~]/g,'');if(!s)return '';let sum=104,pat=C128[104];for(let i=0;i<s.length;i++){const v=s.charCodeAt(i)-32;sum+=v*(i+1);pat+=C128[v];}pat+=C128[sum%103]+C128[106];let x=10,rects='';
-for(let i=0;i<pat.length;i++){const w=parseInt(pat.charAt(i),10)*2;if(i%2===0)rects+='<rect x="'+x+'" y="4" width="'+w+'" height="44" fill="#000"/>';x+=w;}
-function calcIniFor(u,movs){let q1=0,q2=0,wk={},mo={};const fil=movs.filter(function(m){return (!INI_CFG.da||m.d>=INI_CFG.da)&&(!INI_CFG.a||m.d<=INI_CFG.a);});
-fil.forEach(function(m){const t=(m.cat+' '+m.det+' '+m.o).toUpperCase(),wK=m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7),mK=m.d.slice(0,7);if(/PARTIT|CAMPO|TORNEO/i.test(t)){wk[wK]=(wk[wK]||0)+1;mo[mK]=(mo[mK]||0)+1;}
-INI_REG.forEach(function(r){const kws=r.kw.split(/[|,/]/).map(function(x){return x.trim();}).filter(Boolean);if(r.tp==='CAUSALE'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='ORARIO'&&kws.some(function(k){return t.includes(k);})){q1+=r.q1;q2+=r.q2;}else if(r.tp==='EURO'&&parseFloat(r.kw)>0){const mul=Math.floor((m.pag||0)/parseFloat(r.kw));q1+=mul*r.q1;q2+=mul*r.q2;}});});
-INI_REG.forEach(function(r){const sg=parseInt(r.kw,10)||0;if(r.tp==='SETTIMANA'&&sg>0)Object.values(wk).forEach(function(c){if(c>=sg){q1+=r.q1;q2+=r.q2;}});if(r.tp==='MESE'&&sg>0)Object.values(mo).forEach(function(c){if(c>=sg){q1+=r.q1;q2+=r.q2;}});});INI_BON.forEach(function(b){if(matchPersona(b.n,u.n)){q1+=b.q1;q2+=b.q2;}});return{q1:Math.max(0,Math.round(q1)),q2:Math.max(0,Math.round(q2))};}
-let sH='<div style="margin-bottom:8px;"><h4 style="margin:0;color:#183a5f;">&#128202; Il Mio Profilo Giocatore</h4><div style="font-size:12px;font-weight:800;color:#2e7559;margin-top:2px;">'+tier+' • Tessera '+cod+'</div></div>'+svgBarcode128(cod);
-const lastD=miei.length?miei[0].df:'Nessuna';const wks=[...new Set(miei.map(function(m){return m.d.slice(0,7)+'-W'+Math.ceil(parseInt(m.d.slice(8,10),10)/7);}))];const streak=wks.length;
-const tier=totAct>=30?'&#11088; VIP GOLD MEMBER':(totAct>=10?'&#129352; SILVER PLAYER':'&#127934; CLUB MEMBER');
-let sH='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;"><div><h4 style="margin:0;color:#183a5f;">&#128202; Il Mio Profilo Giocatore</h4><div style="font-size:12px;font-weight:800;color:#2e7559;margin-top:2px;">'+tier+' • Tessera '+cod+'</div></div>'+svgQrMini(cod+'|'+u.n)+'</div>';
-sH+='<div class="grid"><div class="card"><div class="lbl">Partite / Tornei</div><div class="val">'+totPart+'</div></div><div class="card"><div class="lbl">Lezioni Svolte</div><div class="val">'+totLez+'</div></div><div class="card"><div class="lbl">Settimane Attive</div><div class="val">&#128293; '+streak+'</div></div><div class="card"><div class="lbl">Ultimo Ingresso</div><div class="val" style="font-size:13px;">'+lastD+'</div></div></div>';
-document.getElementById('boxStats').innerHTML=sH;
-const boxI=document.getElementById('boxIni');if(!INI_CFG||INI_CFG.st!=='ATTIVA'){boxI.style.display='none';return;}boxI.style.display='block';
-const myI=calcIniFor(u,miei);let iH='<h4 style="margin:0 0 4px;color:#183a5f;">&#127942; '+INI_CFG.tit+'</h4>';
-if(INI_CFG.sub)iH+='<div style="font-size:12px;color:#475569;margin-bottom:10px;">'+INI_CFG.sub+'</div>';
-iH+='<div class="grid"><div class="card" style="border-color:#a8d11e;"><div class="lbl">'+(INI_CFG.v1||'Punti')+'</div><div class="val" style="color:#183a5f;">'+myI.q1+'</div></div>';
-if(INI_CFG.v2)iH+='<div class="card" style="border-color:#facc15;background:#fefce8;"><div class="lbl">'+INI_CFG.v2+'</div><div class="val" style="color:#b45309;">'+myI.q2+'</div></div>';
-iH+='</div>';
-if(INI_CFG.mod==='BIGLIETTI'&&(myI.q1>0||myI.q2>0)){let tk='';if(myI.q1>0)tk+='&#127915; '+INI_CFG.v1+': <b>'+cod+'-N01 .. N'+String(myI.q1).padStart(2,'0')+'</b> ';if(myI.q2>0)tk+=' | &#128081; '+INI_CFG.v2+': <b>'+cod+'-O01 .. O'+String(myI.q2).padStart(2,'0')+'</b>';iH+='<div style="background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:8px;font-size:11.5px;margin-bottom:8px;">'+tk+'</div>';}
-if(INI_CFG.mod==='PUNTI'&&INI_PR.length){const nextP=INI_PR.find(function(p){return parseInt(p.sg,10)>myI.q1;});if(nextP){const trg=parseInt(nextP.sg,10),pct=Math.min(100,Math.round((myI.q1/trg)*100));iH+='<div style="font-size:12px;font-weight:700;margin-bottom:4px;">Prossimo Traguardo ('+trg+' '+(INI_CFG.v1||'pt')+'): '+nextP.ds+' ('+pct+'%)</div><div style="background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;"><div style="background:#2e7559;height:100%;width:'+pct+'%;"></div></div>';}}
-if(INI_CFG.mod==='CLASSIFICA'){const rk=CLI.map(function(c){const cm=MOV.filter(function(m){return matchPersona(m.cli,c.n);});const r=calcIniFor(c,cm);return{n:c.n,tot:r.q1+r.q2*3};}).sort(function(a,b){return b.tot-a.tot;});const pos=rk.findIndex(function(x){return x.n===u.n;})+1;if(pos>0)iH+='<div style="background:#dbeafe;color:#1e40af;padding:8px;border-radius:8px;font-weight:800;font-size:12.5px;margin-bottom:8px;">La tua posizione in classifica: #'+pos+'° su '+rk.length+' soci</div>';}
-if(INI_CFG.jk)iH+='<div style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:8px;padding:8px;font-size:12px;font-weight:800;margin-bottom:8px;">&#127873; Montepremi / Jackpot: '+INI_CFG.jk+'</div>';
-if(INI_REG.length){iH+='<div style="font-size:11.5px;color:#334155;margin-top:6px;"><b>Come guadagnare punti/biglietti:</b><ul style="margin:4px 0 6px;padding-left:18px;">';INI_REG.forEach(function(r){if(r.ds)iH+='<li>'+r.ds+'</li>';});iH+='</ul></div>';}
-if(INI_PR.length){iH+='<div style="font-size:11.5px;color:#334155;"><b>Premi &amp; Traguardi:</b><ul style="margin:4px 0 0;padding-left:18px;">';INI_PR.forEach(function(p){iH+='<li><b>'+p.sg+':</b> '+p.ds+'</li>';});iH+='</ul></div>';}
-boxI.innerHTML=iH;}
+GIFT.filter(function(g){return matchPersona(g.ben,u.n);}).forEach(function(g){const barGc='GIFT CARD '+g.st+' • VALORE: '+g.val.toFixed(2)+' € • USATO: '+g.usa.toFixed(2)+' € • RESIDUO: '+g.res.toFixed(2)+' €';tH+=drawCardPAnd('GIFT CARD DIGITALE',g.cod,u.n,0,0,'',barGc);});
+document.getElementById('boxTessere').innerHTML=tH;document.getElementById('tbMov').innerHTML=h||'<tr><td colspan=4>Nessun movimento</td></tr>';renderProfiloEIniziativa(u,miei,codAnag);renderCampi();renderTornei();}catch(e){document.getElementById('err').innerText='Errore: '+e.message;}}
 function esci(){try{localStorage.removeItem('pand_id');localStorage.removeItem('pand_pin');}catch(e){}location.reload();}
 function condividiApp(){const msg=encodeURIComponent('Ciao! Guarda campi liberi, tessere e tornei del P.AND Padel Club direttamente qui: '+APP_URL);window.open(WA_ROOT+'?text='+msg);}
 function setFltTor(f,btn){FLT_TOR=f;document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('act');});if(btn)btn.classList.add('act');renderTornei();}
-function renderCampi(){const d=document.getElementById('fData').value;const c=document.getElementById('fCampo').value.replace(/\s+/g,' ');let out='';
-const occList=MOV.filter(function(m){return m.d===d&&(m.a+' '+m.det).toUpperCase().replace(/\s+/g,' ').includes(c);});
-FASCE.forEach(function(f){const rf=rangeMin(f);const fi=rf.i,ff=rf.f;
-const occ=occList.some(function(m){const rm=rangeMin(m.o+' '+m.det);return rm.i>=0&&rm.i<ff&&rm.f>fi;});
-if(occ){out+='<div class="slot"><span><b>'+f+'</b></span><span class="occ">OCCUPATO</span></div>';}
-else{const txt=encodeURIComponent('Ciao P.AND Club, vorrei impegnare '+c+' il giorno '+d+' fascia '+f+' — '+ME.n);
-out+='<div class="slot"><span><b>'+f+'</b></span><a href="'+WA+'?text='+txt+'" target="_blank"><button style="padding:6px 10px;font-size:12px;">LIBERO • Impegna su WhatsApp</button></a></div>';}});
-document.getElementById('listaSlot').innerHTML=out;}
-function renderTornei(){const list=TOR.filter(function(t){return FLT_TOR==='ALL'||(FLT_TOR==='TOR'&&t.tp.includes('TORNEO'))||(FLT_TOR==='EV'&&!t.tp.includes('TORNEO'));});
-if(!list.length){document.getElementById('listaTornei').innerHTML='<small style="color:#64748b;">Nessun elemento presente in questa sezione.</small>';return;}let tOut='';
+function renderCampi(){const d=document.getElementById('fData').value;const c=document.getElementById('fCampo').value.replace(/\s+/g,' ');let out='';const occList=MOV.filter(function(m){return m.d===d&&(m.a+' '+m.det).toUpperCase().replace(/\s+/g,' ').includes(c);});
+FASCE.forEach(function(f){const rf=rangeMin(f);const fi=rf.i,ff=rf.f;const occ=occList.some(function(m){const rm=rangeMin(m.o+' '+m.det);return rm.i>=0&&rm.i<ff&&rm.f>fi;});if(occ)out+='<div class="slot"><span><b>'+f+'</b></span><span class="occ">OCCUPATO</span></div>';else{const txt=encodeURIComponent('Ciao P.AND Club, vorrei impegnare '+c+' il giorno '+d+' fascia '+f+' — '+ME.n);out+='<div class="slot"><span><b>'+f+'</b></span><a href="'+WA+'?text='+txt+'" target="_blank"><button style="padding:6px 10px;font-size:12px;">LIBERO • Impegna su WhatsApp</button></a></div>';}});document.getElementById('listaSlot').innerHTML=out;}
+function renderTornei(){const list=TOR.filter(function(t){return FLT_TOR==='ALL'||(FLT_TOR==='TOR'&&t.tp.includes('TORNEO'))||(FLT_TOR==='EV'&&!t.tp.includes('TORNEO'));});if(!list.length){document.getElementById('listaTornei').innerHTML='<small style="color:#64748b;">Nessun elemento presente in questa sezione.</small>';return;}let tOut='';
 list.forEach(function(t){const txt=encodeURIComponent('Ciao P.AND Club, vorrei info/iscrizione per: '+t.tit+' ('+t.dt+') — '+ME.n);
 const imgH=t.img?'<div style="margin-top:8px;"><img src="'+t.img+'" onclick="window.open(this.src)" style="max-width:100%;max-height:260px;border-radius:8px;border:1px solid #cbd5e1;cursor:pointer;"><div style="font-size:11px;color:#64748b;">Tocca la locandina per ingrandirla</div></div>':'';
-tOut+='<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><span class="bdg">'+t.tp+'</span><b>'+t.tit+'</b><br><small style="color:#475569;">'+t.dt+(t.info?' • '+t.info:'')+'</small></div><a href="'+WA+'?text='+txt+'" target="_blank"><button style="padding:6px 10px;font-size:12px;background:#1d4ed8;">Info / Iscriviti</button></a></div>'+imgH+'</div>';});
-document.getElementById('listaTornei').innerHTML=tOut;}
+tOut+='<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><span class="bdg">'+t.tp+'</span><b>'+t.tit+'</b><br><small style="color:#475569;">'+t.dt+(t.info?' • '+t.info:'')+'</small></div><a href="'+WA+'?text='+txt+'" target="_blank"><button style="padding:6px 10px;font-size:12px;background:#1d4ed8;">Info / Iscriviti</button></a></div>'+imgH+'</div>';});document.getElementById('listaTornei').innerHTML=tOut;}
 try{const sid=localStorage.getItem('pand_id'),sp=localStorage.getItem('pand_pin');if(sid&&sp){document.getElementById('uId').value=sid;document.getElementById('uPin').value=sp;accedi(true);}}catch(e){}
 </script></body></html>
