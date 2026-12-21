@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;}th{background:#1e3a5
 </style></head><body>
 <div class='hdr'><div class='hdr-left'>
 <img src='logo_club.png' class='logo' onerror="this.style.display='none'">
-<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 21/12 10:02</small></div>
+<span>P.AND PADEL CLUB — AREA GIOCATORE</span></div><small>Agg. 21/12 10:08</small></div>
 <div class='box' id='lBox'><h3 style='margin-top:0;'>Accesso Personale Giocatore</h3>
 <label>Email o Numero di Cellulare registrato</label><input id='uId' autocomplete='username' placeholder='es. mario@email.it oppure 3331234567'>
 <label>PIN Personale (6 cifre)</label><input id='uPin' type='password' inputmode='numeric' autocomplete='current-password' maxlength='6' placeholder='••••••'>
@@ -110,7 +110,7 @@ iH+='<div class="grid"><div class="card" style="border-color:#a8d11e;"><div clas
 if(INI_CFG.v2)iH+='<div class="card" style="border-color:#facc15;background:#fefce8;"><div class="lbl">'+INI_CFG.v2+'</div><div class="val" style="color:#b45309;">'+myI.q2+'</div></div>';
 iH+='</div>';
 if(INI_CFG.mod==='BIGLIETTI'&&(myI.q1>0||myI.q2>0)){let tk='';if(myI.q1>0)tk+=INI_CFG.v1+': <b>'+cod+'-N01 .. N'+String(myI.q1).padStart(2,'0')+'</b> ';if(myI.q2>0)tk+=' | '+INI_CFG.v2+': <b>'+cod+'-O01 .. O'+String(myI.q2).padStart(2,'0')+'</b>';iH+='<div style="background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:8px;font-size:11.5px;margin-bottom:8px;">'+tk+'</div>';}
-if(INI_CFG.mod==='PUNTI'&&INI_PR.length){const nextP=INI_PR.find(function(p){return parseInt(p.sg,10)>myI.q1;});if(nextP){const trg=parseInt(nextP.sg,10),pct=Math.min(100,Math.round((myI.q1/trg)100));iH+='<div style="font-size:12px;font-weight:700;margin-bottom:4px;">Prossimo Traguardo ('+trg+' '+(INI_CFG.v1||'pt')+'): '+nextP.ds+' ('+pct+'%)</div><div style="background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;"><div style="background:#2e7559;height:100%;width:'+pct+'%;"></div></div>';}}
+if(INI_CFG.mod==='PUNTI'&&INI_PR.length){const nextP=INI_PR.find(function(p){return parseInt(p.sg,10)>myI.q1;});if(nextP){const trg=parseInt(nextP.sg,10),pct=Math.min(100,Math.round((myI.q1/trg)*100));iH+='<div style="font-size:12px;font-weight:700;margin-bottom:4px;">Prossimo Traguardo ('+trg+' '+(INI_CFG.v1||'pt')+'): '+nextP.ds+' ('+pct+'%)</div><div style="background:#e2e8f0;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;"><div style="background:#2e7559;height:100%;width:'+pct+'%;"></div></div>';}}
 if(INI_CFG.mod==='CLASSIFICA'){const rk=CLI.map(function(c){const cm=MOV.filter(function(m){return matchPersona(m.cli,c.n);});const r=calcIniFor(c,cm);return{n:c.n,tot:r.q1+r.q2*3};}).sort(function(a,b){return b.tot-a.tot;});const pos=rk.findIndex(function(x){return x.n===u.n;})+1;if(pos>0)iH+='<div style="background:#dbeafe;color:#1e40af;padding:8px;border-radius:8px;font-weight:800;font-size:12.5px;margin-bottom:8px;">La tua posizione in classifica: #'+pos+'° su '+rk.length+' soci</div>';}
 if(INI_CFG.jk)iH+='<div style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:8px;padding:8px;font-size:12px;font-weight:800;margin-bottom:8px;">Montepremi / Jackpot: '+INI_CFG.jk+'</div>';
 if(INI_REG.length){iH+='<div style="font-size:11.5px;color:#334155;margin-top:6px;"><b>Come guadagnare punti/biglietti:</b><ul style="margin:4px 0 6px;padding-left:18px;">';INI_REG.forEach(function(r){if(r.ds)iH+='<li>'+r.ds+'</li>';});iH+='</ul></div>';}
