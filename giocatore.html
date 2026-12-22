@@ -61,7 +61,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div class='hdr'><div class='hdr-top'><div class='brand'>
 <div><div style='font-weight:900;font-size:15.5px;'>P.AND PADEL CLUB</div>
 <div id='hdrSub' style='font-size:11px;color:#cbd5e1;'>Area Riservata Soci</div></div></div>
-<span class='badge-upd'>Agg. 22/12 10:56</span></div>
+<span class='badge-upd'>Agg. 22/12 11:01</span></div>
 <div id='heroUser' style='display:none;margin-top:10px;'>
 <div style='display:flex;justify-content:space-between;align-items:center;'>
 <div><div id='pNome' style='font-size:17px;font-weight:900;'></div><span id='pTier' class='tier-pill'>CLUB MEMBER</span></div>
@@ -170,7 +170,7 @@ if(resP===1)al.push('Ti rimane solo 1 partita sul carnet!');if((u.l||0)===1)al.p
 setHtml('boxAlert',al.length?'<div class="cert warn">'+al.join(' • ')+'</div>':'');
 const codAnag=u.nt||('AN-'+(u.row||(uIdx+2)));const sufCar=(u.tc||0)>1?' / CARNET #'+u.tc:'';const codPart=estraiCod(miei.filter(function(m){return /TESSER|CARNET|PARTIT/i.test(m.cat+' '+m.det);}),codAnag+' / CARNET');const codLez=estraiCod(miei.filter(function(m){return /LEZ|PACCHETT/i.test(m.cat+' '+m.det);}),codAnag+' / LEZ');const totLez=(u.l||0)+usateL;const qualGrp=u.g?(u.g.includes('JUNIOR')||u.g.includes('AGONIST')?'ATLETA '+u.g:u.g):'';
 let tH=drawCardPAnd('TESSERA SOCIO',codAnag,u.n,0,0,'','TESSERA SOCIO UFFICIALE • P.AND PADEL & MORE',true);
-if(qualGrp){tH+=drawCardPAnd(qualGrp,codAnag+' / CORSO',u.n,totLez,usateL,'LEZIONE',totLez>0?'':'CORSO ATTIVO • '+qualGrp,true);}else if(totLez>0){tH+=drawCardPAnd('PACCHETTO LEZIONI',codLez,u.n,totLez,usateL,'LEZIONE','',true);}
+const cTot=Math.max(totLez,u.ct||0),cUsa=u.ct>0?(u.cu||0):usateL;if(qualGrp){tH+=drawCardPAnd(qualGrp,codAnag+' / CORSO',u.n,cTot,cUsa,'LEZIONE',cTot>0?'':'CORSO ATTIVO • '+qualGrp,true);}else if(totLez>0){tH+=drawCardPAnd('PACCHETTO LEZIONI',codLez,u.n,totLez,usateL,'LEZIONE','',true);}
 if((u.pa||0)>0||(u.ps||0)>0)tH+=drawCardPAnd('CARNET PARTITE',codPart+sufCar,u.n,Math.max(u.pa||0,u.ps||0),u.ps||0,'PARTITA','',true);
 GIFT.filter(function(g){return matchPersona(g.ben,u.n);}).forEach(function(g){const barGc='GIFT CARD '+g.st+' • VALORE: '+g.val.toFixed(2)+' € • USATO: '+g.usa.toFixed(2)+' € • RESIDUO: '+g.res.toFixed(2)+' €';tH+=drawCardPAnd('GIFT CARD DIGITALE',g.cod,u.n,0,0,'',barGc,true);});
 setHtml('boxTessere',tH);setHtml('tbMov',h||'<p style="color:#64748b;font-size:13px;">Nessun movimento registrato.</p>');renderProfiloEIniziativa(u,miei,codAnag);renderCampi();renderTornei();}catch(e){setHtml('boxAlert','<div class="cert exp">Errore: '+e.message+'</div>');}}
