@@ -20,8 +20,8 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 .tier-pill{display:inline-block;background:#a8d11e;color:#09182c;font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;margin-top:3px}
 .vip-card{background:#1b1c1e;color:#fff;border-radius:20px;overflow:hidden;margin-bottom:18px;box-shadow:0 16px 32px rgba(0,0,0,.45),0 5px 0 #4d7c0f,inset 0 1px 0 rgba(255,255,255,.35);border:2px solid #a8d11e}
 .vip-face{position:relative;width:100%;aspect-ratio:1.72/1;background:url('tessera_bg.png') center/100% 100% no-repeat,#1b1c1e;filter:brightness(1.16) contrast(1.12)}
-.vip-nome{position:absolute;right:6%;top:48%;font-size:15px;font-weight:900;color:#fff;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vip-qual{position:absolute;right:6%;top:60%;font-size:13px;font-weight:900;color:#a8d11e;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:82%}
+.vip-nome{position:absolute;right:5%;top:51%;font-size:14px;font-weight:900;color:#fff;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vip-qual{position:absolute;right:5%;top:62%;font-size:12.5px;font-weight:900;color:#a8d11e;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:62%}
 .vip-cod{position:absolute;right:6%;top:87%;font-size:9.5px;font-weight:800;color:#d1d5db;font-family:monospace;text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.9)}
 .vip-bar{background:#a8d11e;color:#1b1c1e;padding:7px 10px;font-size:11px;font-weight:900;text-align:center;letter-spacing:.3px}
 .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
@@ -29,7 +29,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 .st.free{background:linear-gradient(180deg,#a3e635 0%,#65a30d 100%);border:1.5px solid #ecfccb;color:#081426;font-weight:900;box-shadow:0 4px 0 #365314,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(255,255,255,.4)}
 .st.used{background:#090d12;border:1px solid rgba(255,255,255,.15);color:#64748b;text-decoration:line-through;box-shadow:inset 0 3px 6px rgba(0,0,0,.85)}
 .vip-warn{background:#fef3c7;color:#92400e;border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;margin-top:9px;text-align:center}
-.bc-mini{position:absolute;left:5%;top:37%;width:38%;background:#fff;border:1.5px solid #a8d11e;border-radius:8px;padding:3px 5px 2px;text-align:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.bc-mini{position:absolute;left:4%;top:38%;width:33%;background:#fff;border:1.5px solid #a8d11e;border-radius:8px;padding:3px 4px 2px;text-align:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .bc-hint{font-size:10px;font-weight:800;color:#1e40af;margin-top:2px}
 .cert{padding:9px 12px;border-radius:11px;font-size:12px;font-weight:800;margin-bottom:10px}
 .cert.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
@@ -61,7 +61,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div class='hdr'><div class='hdr-top'><div class='brand'>
 <div><div style='font-weight:900;font-size:15.5px;'>P.AND PADEL CLUB</div>
 <div id='hdrSub' style='font-size:11px;color:#cbd5e1;'>Area Riservata Soci</div></div></div>
-<span class='badge-upd'>Agg. 21/12 18:04</span></div>
+<span class='badge-upd'>Agg. 22/12 09:36</span></div>
 <div id='heroUser' style='display:none;margin-top:10px;'>
 <div style='display:flex;justify-content:space-between;align-items:center;'>
 <div><div id='pNome' style='font-size:17px;font-weight:900;'></div><span id='pTier' class='tier-pill'>CLUB MEMBER</span></div>
@@ -170,9 +170,9 @@ if(resP===1)al.push('Ti rimane solo 1 partita sul carnet!');if((u.l||0)===1)al.p
 setHtml('boxAlert',al.length?'<div class="cert warn">'+al.join(' • ')+'</div>':'');
 const codAnag=u.nt||('AN-'+(u.row||(uIdx+2)));const sufCar=(u.tc||0)>1?' / CARNET #'+u.tc:'';const codPart=estraiCod(miei.filter(function(m){return /TESSER|CARNET|PARTIT/i.test(m.cat+' '+m.det);}),codAnag+' / CARNET');const codLez=estraiCod(miei.filter(function(m){return /LEZ|PACCHETT/i.test(m.cat+' '+m.det);}),codAnag+' / LEZ');const totLez=(u.l||0)+usateL;const qualGrp=u.g?(u.g.includes('JUNIOR')||u.g.includes('AGONIST')?'ATLETA '+u.g:u.g):'';
 let tH=drawCardPAnd('TESSERA SOCIO',codAnag,u.n,0,0,'','TESSERA SOCIO UFFICIALE • P.AND PADEL & MORE',true);
-if(qualGrp){tH+=drawCardPAnd(qualGrp,codAnag+' / CORSO',u.n,totLez,usateL,'LEZIONE',totLez>0?'':'CORSO ATTIVO • '+qualGrp,false);}else if(totLez>0){tH+=drawCardPAnd('PACCHETTO LEZIONI',codLez,u.n,totLez,usateL,'LEZIONE','',false);}
-if((u.pa||0)>0||(u.ps||0)>0)tH+=drawCardPAnd('CARNET PARTITE',codPart+sufCar,u.n,Math.max(u.pa||0,u.ps||0),u.ps||0,'PARTITA','',false);
-GIFT.filter(function(g){return matchPersona(g.ben,u.n);}).forEach(function(g){const barGc='GIFT CARD '+g.st+' • VALORE: '+g.val.toFixed(2)+' € • USATO: '+g.usa.toFixed(2)+' € • RESIDUO: '+g.res.toFixed(2)+' €';tH+=drawCardPAnd('GIFT CARD DIGITALE',g.cod,u.n,0,0,'',barGc,false);});
+if(qualGrp){tH+=drawCardPAnd(qualGrp,codAnag+' / CORSO',u.n,totLez,usateL,'LEZIONE',totLez>0?'':'CORSO ATTIVO • '+qualGrp,true);}else if(totLez>0){tH+=drawCardPAnd('PACCHETTO LEZIONI',codLez,u.n,totLez,usateL,'LEZIONE','',true);}
+if((u.pa||0)>0||(u.ps||0)>0)tH+=drawCardPAnd('CARNET PARTITE',codPart+sufCar,u.n,Math.max(u.pa||0,u.ps||0),u.ps||0,'PARTITA','',true);
+GIFT.filter(function(g){return matchPersona(g.ben,u.n);}).forEach(function(g){const barGc='GIFT CARD '+g.st+' • VALORE: '+g.val.toFixed(2)+' € • USATO: '+g.usa.toFixed(2)+' € • RESIDUO: '+g.res.toFixed(2)+' €';tH+=drawCardPAnd('GIFT CARD DIGITALE',g.cod,u.n,0,0,'',barGc,true);});
 setHtml('boxTessere',tH);setHtml('tbMov',h||'<p style="color:#64748b;font-size:13px;">Nessun movimento registrato.</p>');renderProfiloEIniziativa(u,miei,codAnag);renderCampi();renderTornei();}catch(e){setHtml('boxAlert','<div class="cert exp">Errore: '+e.message+'</div>');}}
 function esci(){try{localStorage.removeItem('pand_id');localStorage.removeItem('pand_pin');}catch(e){}location.reload();}
 function condividiApp(){const msg=encodeURIComponent('Ciao! Guarda campi liberi, tessere e tornei del P.AND Padel Club direttamente qui: '+APP_URL);window.open(WA_ROOT+'?text='+msg);}
