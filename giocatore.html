@@ -61,7 +61,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div class='hdr'><div class='hdr-top'><div class='brand'>
 <div><div style='font-weight:900;font-size:15.5px;'>P.AND PADEL AND MORE</div>
 <div id='hdrSub' style='font-size:11px;color:#cbd5e1;'>Area Riservata Soci</div></div></div>
-<span class='badge-upd'>Agg. 28/12 17:41</span></div>
+<span class='badge-upd'>Agg. 28/12 17:50</span></div>
 <div id='heroUser' style='display:none;margin-top:10px;'>
 <div style='display:flex;justify-content:space-between;align-items:center;'>
 <div><div id='pNome' style='font-size:17px;font-weight:900;'></div><span id='pTier' class='tier-pill'>CLUB MEMBER</span></div>
@@ -190,6 +190,9 @@ tOut+='<div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:10px;ma
 try{const sid=localStorage.getItem('pand_id'),sp=localStorage.getItem('pand_pin');if(sid&&sp){document.getElementById('uId').value=sid;document.getElementById('uPin').value=sp;accedi(true);}}catch(e){}
 const OP_PIN='8888',GH_TOK='ghp_i91SBZ' + 'KzDKIi9HhQJOuBPkJ6AkcE3k3LvGAk',GH_API='https://api.github.com/repos/padelandmore/pandcl/contents/live_slot.json',GH_RAW='https://raw.githubusercontent.com/padelandmore/pandcl/main/live_slot.json';
 let LIVE_SLOTS=[];
+(async function autoAggiornaApp(){try{const u='https:'+String.fromCharCode(47,47)+'https://github.com r=await fetch(u,{headers:{Authorization:'Bearer '+GH_TOK}});if(!r.ok)return;const j=await r.json(),old=localStorage.getItem('pand_app_sha');
+if(j.sha&&old&&old!==j.sha){localStorage.setItem('pand_app_sha',j.sha);location.replace(location.pathname+'?u='+Date.now());return;}
+if(j.sha)localStorage.setItem('pand_app_sha',j.sha);}catch(e){}})();
 (function initOp(){const uPin=document.getElementById('uPin');if(uPin&&uPin.parentElement){const b=document.createElement('button');b.type='button';b.innerText='AREA OPERATORE (PRENOTA / BLOCCA)';b.style.cssText='width:100%;margin-top:10px;padding:11px;border-radius:10px;border:1px solid #d4af37;background:#1e293b;color:#fde68a;font-weight:800;font-size:12.5px;cursor:pointer;';b.onclick=apriLoginOp;uPin.parentElement.appendChild(b);}
 const box=document.createElement('div');box.id='opModal';box.style.cssText='display:none;position:fixed;inset:0;background:rgba(11,19,36,.97);z-index:9999;overflow:auto;padding:14px;';
 let h='<div style="max-width:460px;margin:6px auto;background:#111c33;color:#f1f5f9;border:1px solid #d4af37;border-radius:16px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><b style="color:#a8d11e;font-size:15px;">OPERATORE REMOTO P.AND</b><button type="button" onclick="chiudiOp()" style="width:auto;padding:6px 12px;background:#475569;font-size:12px;">CHIUDI</button></div><datalist id="dlSociOp"></datalist>';
