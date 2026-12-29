@@ -61,7 +61,7 @@ button{width:100%;padding:12px;border:none;border-radius:11px;background:#15345c
 <div class='hdr'><div class='hdr-top'><div class='brand'>
 <div><div style='font-weight:900;font-size:15.5px;'>P.AND PADEL AND MORE</div>
 <div id='hdrSub' style='font-size:11px;color:#cbd5e1;'>Area Riservata Soci</div></div></div>
-<span class='badge-upd'>Agg. 29/12 13:15</span></div>
+<span class='badge-upd'>Agg. 29/12 13:24</span></div>
 <div id='heroUser' style='display:none;margin-top:10px;'>
 <div style='display:flex;justify-content:space-between;align-items:center;'>
 <div><div id='pNome' style='font-size:17px;font-weight:900;'></div><span id='pTier' class='tier-pill'>CLUB MEMBER</span></div>
@@ -250,4 +250,14 @@ const item={id:'CLI_'+Date.now(),tp:'AFFITTO CAMPO',d:d,df:df,a:'PADEL',c:CB_SEL
 const nuovi=cur.concat(Array(item));const b64=btoa(unescape(encodeURIComponent(JSON.stringify(nuovi))));const body={message:'Prenotazione Giocatore '+ME.n,content:b64};if(sha)body.sha=sha;
 const p=await fetch(GH_API,{method:'PUT',headers:{Authorization:'Bearer '+GH_TOK,'Content-Type':'application/json'},body:JSON.stringify(body)});
 if(p.ok){LIVE_SLOTS=nuovi;MOV.push(item);document.getElementById('cbComp').value='';document.getElementById('cbModal').style.display='none';accedi(true);alert('Prenotazione confermata! '+CB_SEL.c+' del '+df+' ('+o+')');}else{msg.innerText='Errore invio ('+p.status+')';}}catch(e){msg.innerText='Errore: '+e.message;}btn.disabled=false;}
+</script><script>
+async function pushLiveSlots(nuovi,msgOk){const msg=document.getElementById('opMsg');if(msg)msg.innerText='Invio online al circolo...';
+try{let sha='';const g=await fetch(GH_API,{headers:{Authorization:'Bearer '+GH_TOK}});if(g.ok){const j=await g.json();sha=j.sha||'';}const b64=btoa(unescape(encodeURIComponent(JSON.stringify(nuovi))));const body={message:'Slot Operatore Remoto',content:b64};if(sha)body.sha=sha;
+const p=await fetch(GH_API,{method:'PUT',headers:{Authorization:'Bearer '+GH_TOK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(p.ok){LIVE_SLOTS=nuovi;if(typeof renderListaOp==='function')renderListaOp();if(typeof renderGridOp==='function')renderGridOp();if(typeof aggStatoCampiOp==='function')aggStatoCampiOp(false);if(msg)msg.innerText=msgOk;alert(msgOk);}else{alert('Errore GitHub ('+p.status+')');}}catch(e){alert('Errore rete: '+e.message);}}
+async function salvaSlotOp(){const btn=document.querySelector('#opModal button[onclick*="salvaSlotOp"]');if(btn)btn.innerText='INVIO IN CORSO...';try{const gv=id=>{const e=document.getElementById(id);return e?e.value:'';};const tp=(typeof OP_MODO!=='undefined'?OP_MODO:'AFFITTO CAMPO'),iso=gv('opData'),ini=gv('opFascia')||'09:00',dur=parseInt(gv('opDurata')||'90',10),mTot=parseInt(ini.slice(0,2),10)*60+parseInt(ini.slice(3,5),10)+dur,o=ini+' - '+String(Math.floor(mTot/60)).padStart(2,'0')+':'+String(mTot%60).padStart(2,'0');
+const campiSel=Array('CAMPO 1','CAMPO 2','CAMPO 3').filter((_,i)=>{const c=document.getElementById('chkC'+(i+1));return c&&c.checked;});if(!campiSel.length){alert('Spunta almeno un campo!');if(btn)btn.innerText='BLOCCA & INVIA AL BANCO';return;}let nota=gv('opNota').trim().toUpperCase(),gs=Array(),catInv=tp;
+if(tp==='AFFITTO CAMPO'){gs=Array(1,2,3,4).map(n=>gv('opG'+n).trim().toUpperCase()).filter(Boolean);}else{const m=gv('opMaestro');nota=m;catInv=(typeof OP_ATT_SEL!=='undefined'&&OP_ATT_SEL==='LEZIONE PRIVATA'?'LEZIONI':'SCUOLA PADEL');}
+if(!iso||!o){if(btn)btn.innerText='BLOCCA & INVIA AL BANCO';return;}const df=iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4);const act=(typeof OP_ATT_SEL!=='undefined'?OP_ATT_SEL:'CORSO');const aggiunti=campiSel.map((c,ix)=>{const dStr=(tp==='AFFITTO CAMPO'?'AFFITTO CAMPO - '+c+' ('+o+') - '+(gs.length?gs.join(', '):(nota||'BLOCCO')):c+' - '+act+' ('+nota+')');return {id:'MOB_'+(Date.now()+ix),tp:catInv,d:iso,df:df,a:'PADEL',c:c,o:o,g:gs,nota:nota,det:dStr};});
+const nuovi=(typeof LIVE_SLOTS!=='undefined'?LIVE_SLOTS:Array()).concat(aggiunti);if(typeof MOV!=='undefined')aggiunti.forEach(x=>MOV.push(x));Array('opG1','opG2','opG3','opG4','opNota').forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});await pushLiveSlots(nuovi,'Bloccato su '+campiSel.join(', ')+' e inviato al banco!');}catch(e){alert('Errore: '+e.message);}if(btn)btn.innerText='BLOCCA & INVIA AL BANCO';}
+async function liberaSlotOp(idx){const rem=LIVE_SLOTS.at(idx);const nuovi=LIVE_SLOTS.filter((_,i)=>i!==idx);if(rem&&typeof MOV!=='undefined'){for(let i=MOV.length-1;i>=0;i--)if(MOV.at(i).id===rem.id)MOV.splice(i,1);}await pushLiveSlots(nuovi,'Slot liberato!');}
 </script></body></html>
